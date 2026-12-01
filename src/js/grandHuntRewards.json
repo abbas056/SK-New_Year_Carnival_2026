@@ -1,0 +1,70 @@
+{
+  "sections": [
+    {
+      "id": "ordinary",
+      "title": "Ordinary Tile Rewards",
+      "pill": "Jalebi required: 1 per tile",
+      "caption": "",
+      "rewards": [
+        {
+          "id": "grand-sea-wolf",
+          "image": "Sea Wolf room skin",
+          "name": "Sea Wolf room skin",
+          "pill": "3 days",
+          "rewardId": 10154
+        },
+        {
+          "id": "grand-christmas-room",
+          "image": "Christmas room skin",
+          "name": "Christmas room skin",
+          "pill": "3 days",
+          "rewardId": 88
+        },
+        {
+          "id": "grand-bell-frame",
+          "image": "Christmas Bell Frame",
+          "name": "Christmas Bell Frame (New)",
+          "pill": "3 days"
+        },
+        {
+          "id": "grand-sleigh-frame",
+          "image": "Snowy Sleigh frame",
+          "name": "Snowy Sleigh frame (New)",
+          "pill": "3 days"
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "title": "Hidden Gift Rewards",
+      "pill": "Jalebi required: 1 per tile",
+      "caption": "Find the Hidden gift to receive one random Beans reward PLUS the completion reward.",
+      "rewards": [
+        {
+          "id": "grand-beans-5000",
+          "image": "Beans",
+          "name": "",
+          "pill": "Beans 5,000"
+        },
+        {
+          "id": "grand-beans-10000",
+          "image": "Beans",
+          "name": "",
+          "pill": "Beans 10,000"
+        },
+        {
+          "id": "grand-beans-30000",
+          "image": "Beans",
+          "name": "",
+          "pill": "Beans 30,000"
+        },
+        {
+          "id": "grand-sleigh-room",
+          "image": "Snowy Sleigh Room skin",
+          "name": "Snowy Sleigh Room skin (New)",
+          "pill": ""
+        }
+      ]
+    }
+  ]
+}

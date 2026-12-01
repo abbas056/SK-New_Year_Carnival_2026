@@ -1,0 +1,350 @@
+{
+  "levels": [
+    {
+      "id": 1,
+      "title": "New Year Wishes · Lv.1",
+      "pill": "1 wishing chance per wish",
+      "caption": "Current pool",
+      "rewards": [
+        {
+          "id": "lv1-gems",
+          "image": "gems",
+          "name": "",
+          "pill": "Gems 2,500",
+          "probability": "10%"
+        },
+        {
+          "id": "lv1-peacemaker",
+          "image": "Peacemaker room skin",
+          "name": "Peacemaker room skin",
+          "pill": "1 day",
+          "probability": "22.5%",
+          "rewardId": 10149
+        },
+        {
+          "id": "lv1-bumblebee",
+          "image": "Bumblebee entrance",
+          "name": "Bumblebee entrance",
+          "pill": "1 day",
+          "probability": "22.5%",
+          "rewardId": 36
+        },
+        {
+          "id": "lv1-brave-heart",
+          "image": "Brave Heart frame",
+          "name": "Brave Heart frame",
+          "pill": "1 day",
+          "probability": "22.5%",
+          "rewardId": 159
+        },
+        {
+          "id": "lv1-blazing",
+          "image": "Blazing frame",
+          "name": "Blazing frame",
+          "pill": "1 day",
+          "probability": "22.5%",
+          "rewardId": 153
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "New Year Wishes · Lv.2",
+      "pill": "1 wishing chance per wish",
+      "caption": "Current pool",
+      "rewards": [
+        {
+          "id": "lv2-gems",
+          "image": "gems",
+          "name": "",
+          "pill": "Gems 3,000",
+          "probability": "10%"
+        },
+        {
+          "id": "lv2-firebrand",
+          "image": "FireBrand room skin",
+          "name": "FireBrand room skin",
+          "pill": "1 day",
+          "probability": "18%",
+          "rewardId": 122
+        },
+        {
+          "id": "lv2-mysterio",
+          "image": "Mysterio frame",
+          "name": "Mysterio frame",
+          "pill": "1 day",
+          "probability": "18%",
+          "rewardId": 148
+        },
+        {
+          "id": "lv2-desire",
+          "image": "Desire room skin",
+          "name": "Desire room skin",
+          "pill": "1 day",
+          "probability": "18%",
+          "rewardId": 114
+        },
+        {
+          "id": "lv2-kingpin",
+          "image": "Kingpin entrance",
+          "name": "Kingpin entrance",
+          "pill": "1 day",
+          "probability": "18%",
+          "rewardId": 1653
+        },
+        {
+          "id": "lv2-celebration",
+          "image": "Celebration frame",
+          "name": "Celebration frame",
+          "pill": "1 day",
+          "probability": "18%",
+          "rewardId": 149
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "New Year Wishes · Lv.3",
+      "pill": "1 wishing chance per wish",
+      "caption": "Current pool",
+      "rewards": [
+        {
+          "id": "lv3-gems",
+          "image": "gems",
+          "name": "",
+          "pill": "Gems 3,500",
+          "probability": "10%"
+        },
+        {
+          "id": "lv3-doyen",
+          "image": "Doyen room skin",
+          "name": "Doyen room skin",
+          "pill": "1 day",
+          "probability": "15%",
+          "rewardId": 112
+        },
+        {
+          "id": "lv3-exquisite",
+          "image": "Exquisite frame",
+          "name": "Exquisite frame",
+          "pill": "1 day",
+          "probability": "15%",
+          "rewardId": 147
+        },
+        {
+          "id": "lv3-solar-flare",
+          "image": "Solar Flare entrance",
+          "name": "Solar Flare entrance",
+          "pill": "1 day",
+          "probability": "15%",
+          "rewardId": 1637
+        },
+        {
+          "id": "lv3-monarch",
+          "image": "Monarch Room Skin",
+          "name": "Monarch room skin",
+          "pill": "1 day",
+          "probability": "15%",
+          "rewardId": 103
+        },
+        {
+          "id": "lv3-frosty",
+          "image": "Frosty Frame",
+          "name": "Frosty frame",
+          "pill": "1 day",
+          "probability": "15%",
+          "rewardId": 134
+        },
+        {
+          "id": "lv3-royal-kingdom",
+          "image": "SK Royal Kingdom entrance",
+          "name": "SK Royal Kingdom entrance",
+          "pill": "1 day",
+          "probability": "15%",
+          "rewardId": 1636
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "New Year Wishes · Lv.4",
+      "pill": "1 wishing chance per wish",
+      "caption": "Current pool",
+      "rewards": [
+        {
+          "id": "lv4-gems",
+          "image": "gems",
+          "name": "",
+          "pill": "Gems 5,000",
+          "probability": "10%"
+        },
+        {
+          "id": "lv4-boss",
+          "image": "Boss room skin",
+          "name": "Boss room skin",
+          "pill": "1 day",
+          "probability": "11.25%",
+          "rewardId": 94
+        },
+        {
+          "id": "lv4-royalty",
+          "image": "Royalty frame",
+          "name": "Royalty frame",
+          "pill": "1 day",
+          "probability": "11.25%",
+          "rewardId": 126
+        },
+        {
+          "id": "lv4-bumblebee",
+          "image": "Bumblebee entrance",
+          "name": "Bumblebee entrance",
+          "pill": "1 day",
+          "probability": "11.25%",
+          "rewardId": 36
+        },
+        {
+          "id": "lv4-marshallow",
+          "image": "Marshallow room skin",
+          "name": "Marshallow room skin",
+          "pill": "1 day",
+          "probability": "11.25%",
+          "rewardId": 10229
+        },
+        {
+          "id": "lv4-soulmate",
+          "image": "Soulmate Frame",
+          "name": "Soulmate Frame",
+          "pill": "1 day",
+          "probability": "11.25%",
+          "rewardId": 10242
+        },
+        {
+          "id": "lv4-dazzling",
+          "image": "Dazzling Diva entrance",
+          "name": "Dazzling Diva entrance",
+          "pill": "1 day",
+          "probability": "11.25%",
+          "rewardId": 1667
+        },
+        {
+          "id": "lv4-sleigh-frame",
+          "image": "Snowy Sleigh Frame",
+          "name": "Snowy Sleigh Frame (New)",
+          "pill": "1 day",
+          "probability": "11.25%"
+        },
+        {
+          "id": "lv4-bell-frame",
+          "image": "Christmas Bell Frame",
+          "name": "Christmas Bell Frame (New)",
+          "pill": "1 day",
+          "probability": "11.25%"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "New Year Wishes · Lv.5",
+      "pill": "1 wishing chance per wish",
+      "caption": "Current pool",
+      "rewards": [
+        {
+          "id": "lv5-gems",
+          "image": "gems",
+          "name": "",
+          "pill": "Gems 6,000",
+          "probability": "10%"
+        },
+        {
+          "id": "lv5-candy-cane",
+          "image": "Candy Cane room skin",
+          "name": "Candy Cane room skin",
+          "pill": "1 day",
+          "probability": "9%",
+          "rewardId": 10230
+        },
+        {
+          "id": "lv5-dance-jockey",
+          "image": "Dance Jockey frame",
+          "name": "Dance Jockey frame",
+          "pill": "1 day",
+          "probability": "9%",
+          "rewardId": 10232
+        },
+        {
+          "id": "lv5-magician",
+          "image": "Masterful Magician Entrance",
+          "name": "Masterful Magician Entrance",
+          "pill": "1 day",
+          "probability": "9%",
+          "rewardId": 1668
+        },
+        {
+          "id": "lv5-goldrush",
+          "image": "Goldrush frame",
+          "name": "Goldrush frame",
+          "pill": "1 day",
+          "probability": "9%",
+          "rewardId": 10233
+        },
+        {
+          "id": "lv5-explorer",
+          "image": "Explorer room skin",
+          "name": "Explorer room skin",
+          "pill": "1 day",
+          "probability": "9%",
+          "rewardId": 10198
+        },
+        {
+          "id": "lv5-star",
+          "image": "Star Performer entrance",
+          "name": "Star Performer entrance",
+          "pill": "1 day",
+          "probability": "9%",
+          "rewardId": 1680
+        },
+        {
+          "id": "lv5-victorious",
+          "image": "Victorious room skin",
+          "name": "Victorious room skin",
+          "pill": "1 day",
+          "probability": "9%",
+          "rewardId": 10161
+        },
+        {
+          "id": "lv5-champion",
+          "image": "New Year Champion Frame",
+          "name": "New Year Champion Frame",
+          "pill": "1 day",
+          "probability": "9%",
+          "rewardId": 10218
+        },
+        {
+          "id": "lv5-sleigh-room",
+          "image": "Snowy Sleigh Room skin",
+          "name": "Snowy Sleigh Room skin (New)",
+          "pill": "1 day",
+          "probability": "9%"
+        },
+        {
+          "id": "lv5-bell-room",
+          "image": "Christmas Bell Room skin",
+          "name": "Christmas Bell Room skin (New)",
+          "pill": "1 day",
+          "probability": "9%"
+        }
+      ]
+    }
+  ],
+  "beanBags": {
+    "title": "Upgrade Bean Bags",
+    "caption": "Unlocked Bean Bags are automatically released in order during the next live session.",
+    "columns": ["Completed Wishes", "Beans per Bag", "Shares"],
+    "rows": [
+      { "wishes": "10", "beans": "2,000", "shares": "5" },
+      { "wishes": "50", "beans": "10,000", "shares": "15" },
+      { "wishes": "100", "beans": "18,000", "shares": "20" },
+      { "wishes": "200", "beans": "30,000", "shares": "40" }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "sections": [
+    {
+      "id": "ordinary",
+      "title": "Ordinary Tile Rewards",
+      "pill": "Christmas Cookie required: 1 per tile",
+      "caption": "",
+      "rewards": [
+        {
+          "id": "gift-gold-luxury",
+          "image": "Gold Luxury entrance",
+          "name": "Gold Luxury entrance",
+          "pill": "1 day",
+          "rewardId": 1627
+        },
+        {
+          "id": "gift-firecracker",
+          "image": "Firecracker Frame",
+          "name": "Firecracker Frame",
+          "pill": "1 day",
+          "rewardId": 10289
+        },
+        {
+          "id": "gift-ski-legend",
+          "image": "Ski Legend room skin",
+          "name": "Ski Legend room skin",
+          "pill": "1 day",
+          "rewardId": 10206
+        },
+        {
+          "id": "gift-ice-frame",
+          "image": "Ice frame",
+          "name": "Ice frame",
+          "pill": "1 day",
+          "rewardId": 133
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "title": "Hidden Gift Rewards",
+      "pill": "Christmas Cookie required: 1 per tile",
+      "caption": "Find the Hidden gift to receive one random Beans reward PLUS the completion reward.",
+      "rewards": [
+        {
+          "id": "gift-beans-500",
+          "image": "Beans",
+          "name": "",
+          "pill": "Beans 500"
+        },
+        {
+          "id": "gift-beans-1000",
+          "image": "Beans",
+          "name": "",
+          "pill": "Beans 1,000"
+        },
+        {
+          "id": "gift-beans-3000",
+          "image": "Beans",
+          "name": "",
+          "pill": "Beans 3,000"
+        },
+        {
+          "id": "gift-bell-room",
+          "image": "Christmas Bell Room skin",
+          "name": "Christmas Bell Room skin (New)",
+          "pill": "3 days"
+        }
+      ]
+    }
+  ]
+}

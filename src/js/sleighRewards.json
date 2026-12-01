@@ -1,0 +1,112 @@
+{
+  "sections": [
+    {
+      "id": "base",
+      "title": "Sleigh Racing Rewards",
+      "panel": true,
+      "pill": "GO · 1 Festival Coin per move",
+      "caption": "Move distance: 30-50 m",
+      "note": "",
+      "rewards": [
+        {
+          "id": "base-beans-1000",
+          "image": "Beans",
+          "name": "",
+          "pill": "Beans 1,000",
+          "quantity": "1,000",
+          "probability": "20%"
+        },
+        {
+          "id": "base-beans-500",
+          "image": "Beans",
+          "name": "",
+          "pill": "Beans 500",
+          "quantity": "500",
+          "probability": "22.3%"
+        },
+        {
+          "id": "base-cookie",
+          "image": "Christmas Cookie",
+          "name": "Christmas Cookie",
+          "pill": "1 per award",
+          "quantity": "1 unit",
+          "probability": "36%"
+        },
+        {
+          "id": "base-jalebi",
+          "image": "Jalebi",
+          "name": "Jalebi",
+          "pill": "1 per award",
+          "quantity": "1 unit",
+          "probability": "4%"
+        },
+        {
+          "id": "base-sleigh-frame",
+          "image": "Snowy Sleigh Frame",
+          "name": "Snowy Sleigh Frame (New)",
+          "pill": "1 day",
+          "quantity": "1 day",
+          "probability": "8.85%"
+        },
+        {
+          "id": "base-bell-room",
+          "image": "Christmas Bell Room skin",
+          "name": "Christmas Bell Room skin (New)",
+          "pill": "1 day",
+          "quantity": "1 day",
+          "probability": "8.85%"
+        }
+      ]
+    },
+    {
+      "id": "milestone",
+      "title": "Every 1,000 m · Milestone Rewards",
+      "panel": true,
+      "pill": "Milestone distance: 1,000 m",
+      "caption": "Repeats at 2,000 m, 3,000 m and every further 1000 m",
+      "rewards": [
+        {
+          "id": "mile-cookie",
+          "image": "Christmas Cookie",
+          "name": "Christmas Cookie",
+          "pill": "3 per award",
+          "quantity": "3 units",
+          "probability": "35%"
+        },
+        {
+          "id": "mile-jalebi",
+          "image": "Jalebi",
+          "name": "Jalebi",
+          "pill": "1 per award",
+          "quantity": "1 unit",
+          "probability": "5%"
+        },
+        {
+          "id": "mile-sleigh-room",
+          "image": "Snowy Sleigh Room skin",
+          "name": "Snowy Sleigh Room skin (New)",
+          "pill": "1 day",
+          "quantity": "1 day",
+          "probability": "20%"
+        },
+        {
+          "id": "mile-bell-frame",
+          "image": "Christmas Bell frame",
+          "name": "Christmas Bell frame (New)",
+          "pill": "1 day",
+          "quantity": "1 day",
+          "probability": "20%"
+        },
+        {
+          "id": "mile-victory-slide",
+          "image": "Victory Slide entrance",
+          "name": "Victory Slide entrance",
+          "pill": "1 day",
+          "quantity": "1 day",
+          "probability": "20%",
+          "rewardId": 1650
+        }
+      ]
+    }
+  ]
+}

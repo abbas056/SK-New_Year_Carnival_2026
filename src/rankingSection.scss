@@ -1,0 +1,278 @@
+// variables
+$standardWidth: 750;
+$countGradient: linear-gradient(180deg, #e9f9ff 0%, #3ab1e1 100%);
+$PrimaryColor: rgba(228, 201, 127, 1);
+$secondaryBlue: rgba(63, 76, 116, 1);
+$whiteColor: rgba(248, 248, 248, 1);
+@function calcView($pixels) {
+  @return (($pixels/$standardWidth) * 100) + vw;
+}
+.rank-section {
+  width: 100%;
+  .rank-section-inner {
+    width: 100%;
+    .top-position-holders {
+      background-image: url(./assets/Top-3-bg.png);
+      background-size: 100% 100%;
+      display: flex;
+      width: 96%;
+      margin: 0 auto;
+      margin-top: -8vw;
+      padding-top: 10vw;
+      padding-bottom: 10vw;
+      .user-container {
+        width: 30%;
+        height: 35vw;
+        color: white;
+        display: flex;
+        background-repeat: no-repeat;
+        align-items: center;
+        justify-content: center;
+        &:first-child {
+          order: 2;
+        }
+        &:nth-child(2) {
+          order: 1;
+          margin-top: 12vw;
+        }
+        &:nth-child(3) {
+          order: 3;
+          margin-top: 12vw;
+        }
+        .innerData {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: center;
+          width: 100%;
+          font-weight: bold;
+          .bottom-data {
+            font-size: 2.5vw;
+            width: 22vw;
+            height: auto;
+            padding: 3vw 1vw;
+            color: #1c3ca0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            .card-no {
+              background: #4e92d3;
+              padding: 1vw 1.5vw;
+              border-radius: 1vw;
+              color: white;
+              img {
+                width: 3vw;
+              }
+            }
+            .est-rew {
+              img {
+                width: 3vw;
+              }
+            }
+          }
+          .first-user {
+            .rank-user-image {
+              width: 10vw;
+              border-radius: 50%;
+              position: absolute;
+              left: 8vw;
+              top: 5vw;
+            }
+            .rank-border-image {
+              width: 22vw;
+            }
+          }
+          .bottom-info {
+            font-size: 3vw;
+
+            .content {
+              text-align: center;
+              overflow: hidden;
+              white-space: nowrap;
+            }
+            .level-img {
+              width: 10vw;
+            }
+            .est {
+              font-size: 1.7vw;
+            }
+          }
+          .est-rewards {
+            font-size: 2vw;
+            width: 14vw;
+
+            .est-rew {
+              img {
+                width: calcView(25);
+              }
+            }
+          }
+          .beans {
+            display: flex;
+            flex-direction: column;
+            .beans-num {
+              display: flex;
+              padding: 1vw 2vw;
+              align-items: center;
+              border-radius: 5vw;
+              background-color: #4d91d2;
+              font-size: 2.5vw;
+              color: white;
+              img {
+                width: 4vw;
+              }
+            }
+          }
+          .runner-user {
+            .rank-user-image {
+              width: 10vw;
+              border-radius: 50%;
+              position: absolute;
+              left: 8vw;
+              top: 5vw;
+            }
+            .rank-border-image {
+              width: 22vw;
+            }
+          }
+        }
+      }
+    }
+    // Bottom Users
+    .rest-position-holders {
+      height: 73vw;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5vw;
+      font-size: 2.5vw;
+      width: 90%;
+      overflow: hidden;
+      scroll-behavior: smooth;
+      margin: 0 auto;
+    }
+    .rest-position-holders-max {
+      overflow-y: scroll;
+    }
+    .rest-position-holders-max::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .rest-position-holders-max::-webkit-scrollbar-track {
+      background-color: #1c3ca0;
+      border-radius: 10px;
+    }
+
+    .rest-position-holders-max::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+      background-color: #4d91d2;
+    }
+    .rest-winners-holders {
+      height: 104vw;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5vw;
+      font-size: 2.5vw;
+      width: 90%;
+      overflow: hidden;
+      scroll-behavior: smooth;
+      margin: 0 auto;
+    }
+    .rest-winners-holders-max {
+      overflow-y: scroll;
+    }
+    .rest-winners-holders-max::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .rest-winners-holders-max::-webkit-scrollbar-track {
+      background-color: #1c3ca0;
+      border-radius: 10px;
+    }
+
+    .rest-winners-holders-max::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+      background-color: #4d91d2;
+    }
+    .users-details-onward {
+      background-color: #4d91d2;
+      width: 95%;
+      height: 5vw;
+      margin: 0 auto;
+      padding: 2vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 5vw;
+      gap: 2vw;
+      color: white;
+      span {
+        color: white;
+      }
+      .rank-id {
+        font-size: 3vw;
+        color: white;
+        width: 4vw;
+      }
+      .user-image {
+        width: 8vw;
+        border-radius: 50%;
+      }
+      .users-name {
+        overflow: hidden;
+        display: flex;
+        text-align: left;
+        .username {
+          font-size: 2.5vw;
+          font-weight: 700;
+          width: 20vw;
+        }
+        .level-img {
+          width: 10vw;
+        }
+      }
+      .rest-friends {
+        font-size: 2.5vw;
+        font-weight: 700;
+        .est-rew {
+          width: 22vw;
+          img {
+            width: calcView(25);
+          }
+        }
+        .card-no {
+          width: 20vw;
+          img {
+            width: 3vw;
+          }
+        }
+      }
+      .beans {
+        display: flex;
+        flex-direction: column;
+        .beans-num {
+          width: 20vw;
+          display: flex;
+          padding: 1vw 2vw;
+          align-items: center;
+          border-radius: 5vw;
+          background-color: #4d91d2;
+          font-size: 2.5vw;
+          color: white;
+          img {
+            width: 4vw;
+          }
+        }
+      }
+      .accessories {
+        width: 40vw;
+        font-size: 2.4vw;
+        font-weight: 700;
+        color: white;
+        img {
+          width: 5vw;
+        }
+      }
+    }
+  }
+}
