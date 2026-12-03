@@ -7,7 +7,7 @@ import {
   sleighleaderboardTitle,
   seeMoreButton,
 } from "../../../utils/images";
-import { CurvedText, userLevelUrl } from "../../../js/helpers";
+import { CurvedText, getDailyPot, userLevelUrl } from "../../../js/helpers";
 import SubTabs from "./subTabs";
 import TopRanks from "../../common/rankings/TopRanks";
 import RestRankings from "../../common/rankings/RestRankings";
@@ -15,6 +15,26 @@ import FullRankingPopup from "../../common/rankings/FullRankingPopup";
 import { ApiContext } from "../../api/services";
 import NoDataFound from "../../common/noDataFound";
 import YouRankStripe from "./youRankStripe";
+
+const MONTHS = [
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MAY",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC",
+];
+
+const formatUtcDateLabel = (date) => {
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  return `${MONTHS[date.getUTCMonth()]} ${day} · UTC`;
+};
 
 const SleighLeaderboard = () => {
   const [selectedDay, setSelectedDay] = useState("button1");
@@ -26,9 +46,14 @@ const SleighLeaderboard = () => {
   const handleSelectDay = (day) => {
     setSelectedDay(day);
   };
-  const dailyBeansPot = userInfo?.todaySignBeans;
   const sleightRankingsData =
     selectedDay === "button1" ? sleighTodayRanking : sleighPreviousDayRanking;
+  const labelDate = new Date();
+  if (selectedDay !== "button1") {
+    labelDate.setUTCDate(labelDate.getUTCDate() - 1);
+  }
+  const dateLabel = formatUtcDateLabel(labelDate);
+  const dailyBeansPot = getDailyPot(userInfo?.dailyPots, labelDate);
 
   const myRank = sleightRankingsData?.list?.find(
     (ranking) => Number(myUserId) === Number(ranking.userId),
@@ -43,7 +68,7 @@ const SleighLeaderboard = () => {
         backgroundImage: `url("${leaderboardBase}")`,
         backgroundSize: "100% 100%",
         width: "100%",
-        height: "230vw",
+        height: "225vw",
       }}
     >
       <img
@@ -87,7 +112,7 @@ const SleighLeaderboard = () => {
         >
           <CurvedText
             id="curve-date"
-            text="DEC 22 · UTC"
+            text={dateLabel}
             color="#b70e0d"
             fontSize="30"
             curve={25}
@@ -133,20 +158,21 @@ const SleighLeaderboard = () => {
           </>
         )}
       </div>
-      <button
-        className="mt-[7vw]"
-        disabled={sleightRankingsData?.count <= 5}
-        type="button"
-        onClick={() => setShowFullRanking(true)}
-      >
-        <img
-          src={seeMoreButton}
-          alt="view full ranking"
-          className={`w-[35vw] h-[12vw] ${sleightRankingsData?.count <= 5 ? "grayscale" : ""}`}
-        />
-      </button>
+      {(sleightRankingsData?.count ?? 0) > 5 && (
+        <button
+          className="mt-[5vw]"
+          type="button"
+          onClick={() => setShowFullRanking(true)}
+        >
+          <img
+            src={seeMoreButton}
+            alt="view full ranking"
+            className="h-[12vw] w-[35vw]"
+          />
+        </button>
+      )}
       <div
-        className="flex items-center justify-center f-tangosansitalic text-[2.5vw] font-normal leading-none text-[#b70e0d] pt-3 -mt-2"
+        className="flex items-center justify-center f-tangosansitalic text-[2.5vw] font-normal leading-none text-[#b70e0d] pt-3 absolute bottom-[32vw] left-0 right-0 m-auto"
         style={{
           backgroundImage: `url("${infoTextBase}")`,
           backgroundSize: "100% 100%",
@@ -154,7 +180,7 @@ const SleighLeaderboard = () => {
           height: "15vw",
         }}
       >
-        Equal distance: first to reach its rank higher. <br />
+        Equal distance: first to reach it ranks higher. <br />
         Daily settlement . 00:00 UTC.
       </div>
       {showFullRanking && (

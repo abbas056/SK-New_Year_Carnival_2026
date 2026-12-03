@@ -24,10 +24,10 @@ const SubTabs = ({
       }}
     >
       <button
-        className={`text-center text-[3vw] font-bold f-sourceSerifPro flex items-center justify-center ${selectedDay === "button1" ? "text-[#b70e0d]" : "text-[#3247b5]"} ease-in-out duration-300`}
+        className={`text-center text-[2.8vw] font-bold f-sourceSerifPro flex items-center justify-center ${selectedDay === "button1" ? "text-[#b70e0d]" : "text-[#3247b5]"} ease-in-out duration-300`}
         style={{
           backgroundImage: `url("${selectedDay === "button1" ? daySelected : dayUnselected}")`,
-          width: "38%",
+          width: "40%",
           height: "10vw",
           backgroundSize: "100% 100%",
         }}
@@ -37,10 +37,10 @@ const SubTabs = ({
         {button1}
       </button>
       <button
-        className={`text-center text-[3vw] font-bold f-sourceSerifPro flex items-center justify-center ${selectedDay === "button2" ? "text-[#b70e0d]" : "text-[#3247b5]"} ease-in-out duration-300`}
+        className={`text-center text-[2.8vw] font-bold f-sourceSerifPro flex items-center justify-center ${selectedDay === "button2" ? "text-[#b70e0d]" : "text-[#3247b5]"} ease-in-out duration-300`}
         style={{
           backgroundImage: `url("${selectedDay === "button2" ? daySelected : dayUnselected}")`,
-          width: "38%",
+          width: "40%",
           height: "10vw",
           backgroundSize: "100% 100%",
         }}

@@ -8,7 +8,6 @@ import {
   titleGuide,
   yellowTitleBg,
 } from "../../utils/images";
-import ContinueBtn from "./continueBtn";
 import CrossButton from "./crossButton";
 
 const GuideBlock = ({ block }) => {
@@ -141,9 +140,6 @@ const GuidePopup = ({ language, onClose }) => {
               onToggle={() => toggleSection(section.id)}
             />
           ))}
-        </div>
-        <div className="mt-[2vw]">
-          <ContinueBtn onClick={onClose} />
         </div>
       </div>
     </div>

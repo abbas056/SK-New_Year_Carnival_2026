@@ -102,38 +102,38 @@ const RestRankings = ({
                 </span>
               )} */}
             </div>
-            {tab !== "sleigh" && (
-              <div className="w-[20vw] text-[2vw] text-center font-bold f-sourceSerifPro flex items-center justify-start gap-1">
+            {tab === "sleigh" ? (
+              <span className="mt-1 text-center text-[2.5vw] font-bold f-sourceSerifPro">
+                {Number(ranking?.userScore || 0).toLocaleString("en-US")} m
+              </span>
+            ) : (
+              <div className="flex w-[20vw] items-center justify-start gap-[0.3vw] text-center text-[2vw] font-bold f-sourceSerifPro">
                 {Number(ranking?.userScore || 0).toLocaleString("en-US")}
                 <img
                   src={isUserRankingTab ? beanIcon : gemsIcon}
                   alt=""
-                  className="h-[3.4vw] w-[3.4vw] object-contain bg-[#ba6f36] rounded-full"
+                  className="h-auto w-[3.4vw]"
                 />
               </div>
             )}
-            {tab === "sleigh" && (
-              <span className="mt-1 text-[2.5vw] text-center font-bold f-sourceSerifPro">
-                {Number(ranking?.userScore || 0).toLocaleString("en-US")} m
-              </span>
-            )}
             {(!hasEstimate || inPot) && (
-              <>
-                <div className="absolute right-[5vw] top-[7vw] flex flex-col items-start justify-start leading-[0.7]">
-                  {tab === "sleigh" && (
-                    <span className="text-[1.6vw] font-normal f-tangosansitalic">
-                      Est. Reward
-                    </span>
-                  )}
-                  <span className="text-[2.4vw] font-bold f-sourceSerifPro">
-                    {hasEstimate ? (
-                      <EstAmount kind={kind} amount={amount} tab={tab} />
-                    ) : (
-                      `${estRewards(index + 1, 1000)} m`
-                    )}
+              <div className="absolute right-[5vw] top-[7vw] flex flex-col items-start justify-start leading-[1]">
+                {tab === "sleigh" && (
+                  <span className="text-[1.6vw] font-normal f-tangosansitalic">
+                    Est. Reward
                   </span>
-                </div>
-              </>
+                )}
+                <span className="text-[2.4vw] font-bold f-sourceSerifPro">
+                  {hasEstimate ? (
+                    <EstAmount
+                      amount={amount}
+                      showBeanIcon={tab === "sleigh"}
+                    />
+                  ) : (
+                    `${estRewards(index + 1, 1000)} m`
+                  )}
+                </span>
+              </div>
             )}
           </div>
         );

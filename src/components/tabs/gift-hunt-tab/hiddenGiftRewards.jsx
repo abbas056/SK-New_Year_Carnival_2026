@@ -33,12 +33,12 @@ const RewardCard = ({ reward }) => {
 
   return (
     <div
-      className="flex flex-col items-center justify-end pb-[1vw]"
+      className="flex flex-col items-center justify-end pb-[1vw] -mt-2"
       style={{
         backgroundImage: `url("${giftHuntInnerBoxBig}")`,
         backgroundSize: "100% 100%",
         width: "17vw",
-        height: "17vw",
+        height: "18vw",
       }}
     >
       <img
@@ -48,12 +48,12 @@ const RewardCard = ({ reward }) => {
         onError={rewardImageError}
       />
       <div
-        className="flex items-center justify-center px-[2vw] text-center text-[1.5vw] leading-[1.05] text-[#fdeac6] f-sourceSerifPro"
+        className="flex items-center justify-center px-[2vw] text-center text-[1.4vw] leading-[1] text-[#fdeac6] f-sourceSerifPro pt-[1.5vw] pb-[1.5vw]"
         style={{
           backgroundImage: `url("${giftHuntBeansBase}")`,
           backgroundSize: "100% 100%",
           width: "95%",
-          height: "8vw",
+          height: "9vw",
         }}
       >
         {title}

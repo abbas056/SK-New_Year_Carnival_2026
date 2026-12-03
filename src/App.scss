@@ -115,38 +115,6 @@ $standardWidth: 750;
     animation-delay: 0s;
   }
 }
-.language-dropdown {
-  color: #5c2a12;
-  .selected-language {
-    background-color: #fff;
-    cursor: pointer;
-    font-size: 2.6vw;
-    color: #5c2a12;
-    border-radius: 5vw;
-    display: flex;
-    min-width: 24vw;
-    padding: 1vw 1.4vw 1vw 2.4vw;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 0.4vw 1.2vw rgba(0, 0, 0, 0.28);
-  }
-  .language-list {
-    background-color: #fff;
-    overflow: hidden;
-    border-radius: 2vw;
-    margin-top: 1vw;
-    box-shadow: 0 0.4vw 1.2vw rgba(0, 0, 0, 0.28);
-  }
-  .language-option {
-    cursor: pointer;
-    font-size: 2.6vw;
-    padding: 1.4vw 2.4vw;
-    &:hover {
-      background-color: #ffe7c2;
-    }
-  }
-}
-
 #extraContent {
   height: 0vw;
   width: 0vw;

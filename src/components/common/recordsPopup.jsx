@@ -106,12 +106,12 @@ const RewardCard = ({ reward }) => (
       backgroundImage: `url(${checkinBottomBoxBase})`,
       backgroundSize: "100% 100%",
     }}
-    className="flex aspect-square w-[90%] flex-col items-center justify-center gap-[0.2vw] overflow-hidden px-[1vw] py-[1vw] text-center text-[1.2vw] leading-[1.05] text-[#b7100d] f-tangosansitalic"
+    className="flex aspect-square w-[12vw] h-[13vw] flex-col items-center justify-center gap-[0.2vw] overflow-hidden px-[1vw] py-[1vw] text-center text-[1.2vw] leading-[1.05] text-[#b7100d] f-tangosansitalic"
   >
     <img
       src={rewardSrc(reward?.desc)}
       alt=""
-      className="h-auto w-[8vw] shrink-0 object-contain"
+      className="h-auto w-[7vw] shrink-0 object-contain"
       onError={rewardImageError}
     />
     <span

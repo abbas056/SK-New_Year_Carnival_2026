@@ -2,7 +2,6 @@ import React, { useContext, useState } from "react";
 import {
   rankLeaderboardBase,
   userLeaderboardTitle,
-  rankMoreBtn,
   rankTopTextBase,
   infoTextBase,
   seeMoreButton,
@@ -17,7 +16,7 @@ import { talentLevelUrl, userLevelUrl } from "../../../js/helpers";
 const RankingsLeaderboard = ({
   rankingsData,
   reward = "beans",
-  todaySignBeans = 0,
+  overallPot = 0,
   isUserRankingTab,
 }) => {
   const isTalent = reward === "gems";
@@ -71,7 +70,7 @@ const RankingsLeaderboard = ({
               <RestRankings
                 restRankingsData={rankingsData?.list?.slice(0, 5)}
                 reward={reward}
-                pot={todaySignBeans}
+                pot={overallPot}
                 isUserRankingTab={isUserRankingTab}
               />
               {myRank && (
@@ -79,7 +78,7 @@ const RankingsLeaderboard = ({
                   myRank={myRank}
                   myRankIndex={myRankIndex}
                   reward={reward}
-                  pot={todaySignBeans}
+                  pot={overallPot}
                   level={
                     isUserRankingTab
                       ? rankingsData?.list[myRankIndex]?.userLevel
@@ -91,18 +90,19 @@ const RankingsLeaderboard = ({
             </div>
           </>
         )}
-        <button
-          type="button"
-          onClick={() => setShowMoreBtn(true)}
-          disabled={rankingsData?.count <= 5}
-          className={`${rankingsData?.count <= 5 ? "grayscale" : ""} w-[22vw] h-[8vw] `}
-        >
-          <img
-            src={seeMoreButton}
-            alt="see more button"
-            className="w-full h-full"
-          />
-        </button>
+        {(rankingsData?.count ?? 0) > 5 && (
+          <button
+            type="button"
+            onClick={() => setShowMoreBtn(true)}
+            className="h-[8vw] w-[22vw]"
+          >
+            <img
+              src={seeMoreButton}
+              alt="see more button"
+              className="h-full w-full"
+            />
+          </button>
+        )}
 
         <div
           style={{
@@ -124,7 +124,7 @@ const RankingsLeaderboard = ({
           onClose={() => setShowMoreBtn(false)}
           sleightRankingsData={rankingsData}
           reward={reward}
-          pot={todaySignBeans}
+          pot={overallPot}
           isUserRankingTab={isUserRankingTab}
         />
       )}

@@ -99,7 +99,7 @@ const WishGame = () => {
           backgroundImage: `url(${checkinBottomBoxBase})`,
           backgroundSize: "100% 100%",
         }}
-        className="w-[25%] h-[16vw] pt-1 pb-1 flex flex-col items-center justify-center text-[1.6vw] leading-[1] f-tangosansitalic text-[#b7100d]"
+        className="w-[30%] h-[20vw] pt-1 pb-1 gap-1 flex flex-col items-center justify-center text-[1.6vw] leading-[1] f-tangosansitalic text-[#b7100d]"
         key={`${reward?.desc}-${index}`}
       >
         <img
@@ -250,7 +250,7 @@ const WishGame = () => {
       <GameButtons
         input={input}
         setInput={setInput}
-        disable={disable}
+        disable={disable || chances < 1}
         playWish={playWish}
       />
       {eventPopup && (

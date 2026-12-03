@@ -30,11 +30,11 @@ const GiftHuntStripe = ({ giftSubTab }) => {
   };
   return (
     <div
-      className={`flex items-center justify-center text-[#a80e0f] gap-6 pt-4 m-auto ${giftSubTab === "gift" ? "-mt-3" : "-mt-5"}`}
+      className={`flex items-center justify-center text-[#a80e0f] gap-6 pt-4 m-auto ${giftSubTab === "gift" ? "-mt-3" : ""}`}
       style={{
         backgroundImage: `url("${giftSubTab === "gift" ? giftHuntBase : giftHuntStripBase}")`,
         width: giftSubTab === "gift" ? "70%" : "90%",
-        height: giftSubTab === "gift" ? "26vw" : "30vw",
+        height: giftSubTab === "gift" ? "25vw" : "27vw",
         backgroundSize: "100% 100%",
       }}
     >

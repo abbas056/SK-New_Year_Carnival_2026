@@ -14,7 +14,7 @@ const RankingsTab = () => {
   };
   const rankingsData =
     selectedDay === "button1" ? userSendOverall : talentGetOverall;
-  const todaySignBeans = Number(userInfo?.todaySignBeans) || 0;
+  const overallPot = Number(userInfo?.overallPot) || 0;
   const isUserRankingTab = selectedDay === "button1";
   return (
     <div className="flex flex-col items-center justify-center">
@@ -28,12 +28,12 @@ const RankingsTab = () => {
       />
       <RankingRewards
         board={selectedDay === "button1" ? "user" : "talent"}
-        todaySignBeans={todaySignBeans}
+        overallPot={overallPot}
       />
       <RankingsLeaderboard
         rankingsData={rankingsData}
         reward={selectedDay === "button1" ? "beans" : "gems"}
-        todaySignBeans={todaySignBeans}
+        overallPot={overallPot}
         isUserRankingTab={isUserRankingTab}
       />
     </div>

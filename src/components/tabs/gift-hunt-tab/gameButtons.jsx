@@ -60,12 +60,12 @@ const GameButtons = ({
             type="button"
             disabled={disabled}
             onClick={onExplore}
-            className={`flex items-center justify-center ${disabled ? "pointer-events-none opacity-70" : "cursor-pointer"}`}
+            className={`flex items-center justify-center ${disabled ? "pointer-events-none" : "cursor-pointer"}`}
           >
             <img
               src={autoExploreBtn}
               alt="Auto Explore"
-              className="w-[45vw] h-auto"
+              className={`h-auto w-[45vw] ${disabled ? "grayscale" : ""}`}
             />
           </button>
           <div

@@ -6,7 +6,6 @@ import {
   rewardImageError,
   rewardImages,
 } from "../../../js/helpers";
-import ContinueBtn from "../../common/continueBtn";
 import CrossButton from "../../common/crossButton";
 import LevelButtons from "./levelButtons";
 import {
@@ -245,7 +244,6 @@ const WishesRewards = ({ onClose }) => {
         />
         <RewardSection section={section} />
         <BeanBagSection table={wishesRewardPopup.beanBags} />
-        <ContinueBtn onClick={onClose} />
       </div>
     </div>
   );

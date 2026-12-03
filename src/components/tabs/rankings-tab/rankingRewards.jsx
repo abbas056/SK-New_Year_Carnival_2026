@@ -4,7 +4,6 @@ import {
   rankRewardsBase,
   rankInnerBox,
   wishesCountBg,
-  beanIcon,
   gemsIcon,
   infoTextBase,
   beanBag,
@@ -16,10 +15,14 @@ import {
   userRankItems,
   userRankRewards,
 } from "../../../js/data";
-import { rewardImageError, rewardImages } from "../../../js/helpers";
+import {
+  formatDaysLabel,
+  rewardImageError,
+  rewardImages,
+} from "../../../js/helpers";
 import RankButtons from "./rankButtons";
 
-const RankingRewards = ({ board = "user", todaySignBeans }) => {
+const RankingRewards = ({ board = "user", overallPot = 0 }) => {
   const isTalent = board === "talent";
   const [selectedRank, setSelectedRank] = useState("1st");
   const rewards = isTalent ? talentRankRewards : userRankRewards;
@@ -46,19 +49,15 @@ const RankingRewards = ({ board = "user", todaySignBeans }) => {
         className="w-[60%] h-auto absolute -top-3 m-auto"
       />
       <img
-        src={currencyIcon}
+        src={beanBag}
         alt=""
         className="absolute top-[17vw] left-[19vw] w-[15vw] h-auto object-contain"
       />
       <div className="flex flex-col items-center justify-center absolute top-[24vw] right-[21vw] text-[#b70e0d] f-sourceSerifPro leading-[1]">
-        <span className="text-[3.5vw]">
-          {isTalent ? "Current Overall Gemspot" : "Current Overall Beanpot"}
-        </span>
+        <span className="text-[3.5vw]">Current Overall Beans Pot</span>
         <span className="text-[5vw]">
-          {isTalent
-            ? Number(rankReward?.gems || 0).toLocaleString("en-US")
-            : Number(todaySignBeans || 0).toLocaleString("en-US")}{" "}
-          <span className="text-[3vw]">{isTalent ? "Gems" : "Beans"}</span>
+          {Number(overallPot || 0).toLocaleString("en-US")}{" "}
+          <span className="text-[3vw]">Beans</span>
         </span>
       </div>
       <RankButtons
@@ -112,7 +111,7 @@ const RankingRewards = ({ board = "user", todaySignBeans }) => {
                     {name}
                   </div>
                   <span className="text-[2vw] f-tangosansbold text-center text-[#b70e0d]">
-                    {rankReward.days} days
+                    {formatDaysLabel(rankReward.days)}
                   </span>
                 </div>
               </div>

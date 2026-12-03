@@ -7,7 +7,6 @@ import {
   pendingNextStreamBase,
   innerBox,
   wishesCountBg,
-  giftHuntInfoBase3,
   beanBag,
   wishdistanceBase,
 } from "../../../utils/images";
@@ -144,17 +143,6 @@ const BeanBagUnlocks = () => {
             pending.some((packet) => packetMatches(packet, row)),
           ),
         )}
-      </div>
-      <div
-        style={{
-          backgroundImage: `url("${giftHuntInfoBase3}")`,
-          width: "60%",
-          height: "18vw",
-          backgroundSize: "100% 100%",
-        }}
-        className="absolute -bottom-6 left-0 right-0 flex items-center justify-center m-auto f-tangosansitalic font-semibold pb-1 text-[#b70e0d] text-[2.2vw]"
-      >
-        Beans bags are for your live room viewers.
       </div>
     </div>
   );

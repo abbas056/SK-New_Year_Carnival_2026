@@ -29,6 +29,7 @@ const GameButtonSection = ({
     setInput(next.input);
     setError(next.error);
   };
+  const canPlay = !disable && Number(gamePoints) > 0;
   return (
     <>
       <div
@@ -73,23 +74,23 @@ const GameButtonSection = ({
           </div>
         </div>
         <div className="flex flex-col items-center justify-center m-auto f-tangosansitalic font-bold">
-          <button onClick={playSleighGame} disabled={disable}>
+          <button type="button" onClick={playSleighGame} disabled={!canPlay}>
             <img
               src={goButton}
-              className={`w-[95%] h-auto ${disable ? "grayscale" : ""}`}
+              className={`w-[95%] h-auto ${canPlay ? "" : "grayscale"}`}
               alt="Go Button"
             />
           </button>
           <div
-            className="flex items-center justify-center text-[2.8vw] pt-1 -mt-1 font-semibold"
+            className="flex items-center justify-center text-[2.2vw] pt-1 -mt-1 font-semibold"
             style={{
               backgroundImage: `url("${coinPerMoveBase}")`,
-              width: "28vw",
-              height: "10vw",
+              width: "35vw",
+              height: "8vw",
               backgroundSize: "100% 100%",
             }}
           >
-            1 coin per move
+            1 Festive coin per move
           </div>
         </div>
         <div className="flex flex-col items-center justify-center m-auto">

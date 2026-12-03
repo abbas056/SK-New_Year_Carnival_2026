@@ -122,6 +122,8 @@ export const geteventInfo = () => {
       milestone3Sent: false,
       milestone7Sent: false,
       milestone14Sent: false,
+      dailyPots: {},
+      overallPot: 0,
       giftHuntMap: {
         poolType: 1,
         exploredTiles: [],
@@ -236,9 +238,27 @@ export const estRewards = (rank, potValue) => {
 /** Top-5 pot shares: 1st 50%, 2nd 25%, 3rd 15%, 4th 7%, 5th 3%. */
 const DAILY_BEAN_SHARES = [50, 25, 15, 7, 3];
 
+export const formatUtcDay = (date = new Date()) => {
+  const year = date.getUTCFullYear();
+  const month = (date.getUTCMonth() + 1).toString().padStart(2, "0");
+  const day = date.getUTCDate().toString().padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+export const getDailyPot = (dailyPots, date = new Date()) => {
+  const day = date instanceof Date ? date : new Date(date);
+  const key = formatUtcDay(day);
+  return Number(dailyPots?.[key]) || 0;
+};
+
 export const dailyRankBeans = (rank, potValue) => {
   const share = DAILY_BEAN_SHARES[Number(rank) - 1] || 0;
   return Math.floor(((Number(potValue) || 0) * share) / 100);
+};
+
+export const formatDaysLabel = (value) => {
+  const count = Number(value) || 0;
+  return `${count} ${count === 1 ? "day" : "days"}`;
 };
 
 export const parseMoveInput = (value, current, gamePoints) => {

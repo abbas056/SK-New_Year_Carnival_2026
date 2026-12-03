@@ -6,7 +6,6 @@ import {
   rewardImageError,
   rewardImages,
 } from "../../../js/helpers";
-import ContinueBtn from "../../common/continueBtn";
 import CrossButton from "../../common/crossButton";
 import {
   rewardBaseBig,
@@ -174,9 +173,6 @@ const SleighRewards = ({ onClose }) => {
         {sleighRewardPopup.sections.map((section) => (
           <RewardSection key={section.id} section={section} />
         ))}
-        <div className="mt-[2vw]">
-          <ContinueBtn onClick={onClose} />
-        </div>
       </div>
     </div>
   );

@@ -10,9 +10,15 @@ import {
 import { ApiContext } from "../../api/services";
 const TotalDistance = () => {
   const { userInfo } = useContext(ApiContext) || {};
-  const nextKmRewardDistance = userInfo && userInfo?.nextKmRewardDistance;
-  const totalDistance = userInfo?.totalDistance ?? 0;
-  const progressBarWidth = (totalDistance / nextKmRewardDistance) * 100;
+  const totalDistance = Number(userInfo?.totalDistance) || 0;
+  const nextKmRewardDistance = Number(userInfo?.nextKmRewardDistance) || 0;
+  const remainingDistance = Math.max(0, nextKmRewardDistance - totalDistance);
+  const segmentStart = Math.max(0, nextKmRewardDistance - 1000);
+  const segmentSize = Math.max(1, nextKmRewardDistance - segmentStart);
+  const progressBarWidth = Math.min(
+    100,
+    Math.max(0, ((totalDistance - segmentStart) / segmentSize) * 100),
+  );
   return (
     <div className="relative flex flex-col items-center">
       <div
@@ -46,7 +52,7 @@ const TotalDistance = () => {
           <div className="flex flex-col items-center justify-center w-[85%] ">
             <div className="flex items-center justify-between w-[90%]">
               <span>Next 1,000 m Reward</span>
-              <span>{userInfo?.nextKmRewardDistance ?? 0} m to go</span>
+              <span>{remainingDistance.toLocaleString("en-US")} m to go</span>
             </div>
             <div
               className="flex items-center justify-start px-1.5"

@@ -57,7 +57,7 @@ const SleighGame = () => {
           backgroundImage: `url(${checkinBottomBoxBase})`,
           backgroundSize: "100% 100%",
         }}
-        className="w-[25%] h-[16vw] pt-1 pb-1 flex flex-col items-center justify-center text-[1.6vw] leading-[1] f-tangosansitalic text-[#b7100d]"
+        className="w-[30%] h-[20vw] pt-1 pb-1 gap-1 flex flex-col items-center justify-center text-[1.6vw] leading-[1] f-tangosansitalic text-[#b7100d]"
         key={`${reward?.desc}-${index}`}
       >
         <img
@@ -84,7 +84,7 @@ const SleighGame = () => {
         titleSleighRacingComplete,
         <div className="flex flex-col items-center justify-center">
           Amazing ride! You've completed {formatCount(moves)} moves and traveled{" "}
-          {distance} m, reaching a total of {total} m! And you have won{" "}
+          {distance}m, reaching a total of {total}m ! And you have won{" "}
           <div className="flex items-center justify-center w-full h-[30vw] overflow-scroll gap-1 flex-wrap">
             {" "}
             {rewards}
@@ -98,13 +98,13 @@ const SleighGame = () => {
       showPopup(
         titleSleighMoveComplete,
         <div className="flex flex-col items-center justify-center">
-          Your sleigh traveled {distance} m! and reached a 1000m milestone.
+          Your sleigh traveled {distance}m ! and reached a 1000m milestone.
           You've earned{" "}
           <div className="flex items-center justify-center w-full h-[20vw] overflow-scroll gap-1 flex-wrap">
             {" "}
             {rewards}
           </div>{" "}
-          Total distance: {total} m. Keep racing for more festive surprises!
+          Total distance: {total}m. Keep racing for more festive surprises!
         </div>,
       );
       return;
@@ -113,12 +113,12 @@ const SleighGame = () => {
     showPopup(
       titleSleighMoveComplete,
       <div className="flex flex-col items-center justify-center">
-        Your sleigh traveled {distance} m! and you've earned{" "}
+        Your sleigh traveled {distance}m ! and you've earned{" "}
         <div className="flex items-center justify-center w-full h-[20vw] overflow-scroll gap-1 flex-wrap">
           {" "}
           {rewards}
         </div>{" "}
-        Total distance: {total} m. Keep racing for more festive surprises!
+        Total distance: {total}m. Keep racing for more festive surprises!
       </div>,
     );
   };
@@ -220,7 +220,7 @@ const SleighGame = () => {
         <GeneralEventPopups type={eventPopup} closePopup={closeEventPopup} />
       )}
       {alert && popup && (
-        <div className="overlay flex items-center justify-center">
+        <div className="overlay flex items-center justify-center z-50">
           <GamePopup
             className="w-[100%]"
             popupHead={popup.popupHead}

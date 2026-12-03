@@ -7,7 +7,6 @@ import {
   rewardImageError,
   rewardImages,
 } from "../../../js/helpers";
-import ContinueBtn from "../../common/continueBtn";
 import CrossButton from "../../common/crossButton";
 import {
   rewardBaseBig,
@@ -165,7 +164,6 @@ const GiftHuntRewards = ({ pool = "gift", onClose }) => {
             first={index === 0}
           />
         ))}
-        <ContinueBtn onClick={onClose} />
       </div>
     </div>
   );

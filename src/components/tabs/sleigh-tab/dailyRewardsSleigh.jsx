@@ -1,13 +1,20 @@
 import React, { useContext, useState } from "react";
 import {
-  dailyRewardsBase,
+  rankRewardsBase,
   dailyRewardsTitle,
   dailyPotIcon,
-  prizeTabSelected,
-  prizeTabIdle,
+  rankInnerBox,
+  wishesCountBg,
+  beanBag,
 } from "../../../utils/images";
 import { ApiContext } from "../../api/services";
-import { rewardImageError, rewardImages } from "../../../js/helpers";
+import {
+  formatDaysLabel,
+  getDailyPot,
+  rewardImageError,
+  rewardImages,
+} from "../../../js/helpers";
+import RankButtons from "../rankings-tab/rankButtons";
 
 const FRAME = "New Year Champion frame";
 
@@ -22,77 +29,94 @@ const REWARDS = [
 const formatBeans = (value) =>
   Math.floor(Number(value) || 0).toLocaleString("en-US");
 
+const RewardCard = ({ icon, label, rankdetails, detail, onError }) => (
+  <div
+    className="flex items-center justify-center px-[2vw]"
+    style={{
+      backgroundImage: `url("${rankInnerBox}")`,
+      backgroundSize: "100% 100%",
+      width: "48%",
+      height: "20vw",
+    }}
+  >
+    <img src={icon} alt="" className="h-auto w-[11vw]" onError={onError} />
+    <div className="flex flex-col items-center justify-center leading-[0.5]">
+      {rankdetails && (
+        <span className="text-center text-[2vw] text-[#b70e0d] f-tangosansbold">
+          {rankdetails}
+        </span>
+      )}
+      <div
+        className="flex items-center justify-center px-2 text-center text-[2vw] leading-[1] text-[#f7e2bf] f-sourceSerifPro"
+        style={{
+          backgroundImage: `url("${wishesCountBg}")`,
+          backgroundSize: "100% 100%",
+          width: "20vw",
+          height: "11vw",
+        }}
+      >
+        {label}
+      </div>
+      <span className="text-center text-[2vw] text-[#b70e0d] f-tangosansbold">
+        {detail}
+      </span>
+    </div>
+  </div>
+);
+
 const DailyRewardsSleigh = () => {
   const { userInfo } = useContext(ApiContext) || {};
-  const dailyBeansPot = Number(userInfo?.todaySignBeans) || 0;
-  const [rank, setRank] = useState(0);
-  const reward = REWARDS[rank];
+  const dailyBeansPot = getDailyPot(userInfo?.dailyPots);
+  const [selectedRank, setSelectedRank] = useState("1st");
+  const reward = REWARDS.find((item) => item.rank === selectedRank);
+  const rankNumber =
+    REWARDS.findIndex((item) => item.rank === selectedRank) + 1;
 
   return (
     <div
-      className="relative flex items-center justify-center -mt-2 text-[#a80e0f] f-sourceSerifPro"
+      className="relative m-auto -mt-2 flex flex-col items-center justify-center f-sourceSerifPro "
       style={{
-        backgroundImage: `url("${dailyRewardsBase}")`,
+        backgroundImage: `url("${rankRewardsBase}")`,
         width: "100%",
-        height: "75vw",
+        height: "80vw",
         backgroundSize: "100% 100%",
       }}
     >
       <img
         src={dailyRewardsTitle}
-        alt="Daily Rewards Title m-auto"
-        className="absolute top-0 w-[60%] h-auto"
+        alt="Daily Rewards Title"
+        className="absolute -top-3 m-auto h-auto w-[60%]"
       />
       <img
         src={dailyPotIcon}
-        alt="Daily Pot Icon"
-        className="absolute top-[21vw] left-[19vw] w-[13vw] h-auto"
+        alt=""
+        className="absolute left-[20vw] top-[17vw] h-auto w-[13vw] object-contain"
       />
-      <div className="absolute top-[25vw] right-[20vw] text-[3.5vw] font-semibold leading-tight">
-        Current Daily Beans Pot <br />{" "}
-        <span className="text-[5vw] font-bold">
-          {formatBeans(dailyBeansPot)}
-        </span>{" "}
-        Beans
+      <div className="absolute right-[21vw] top-[22vw] flex flex-col items-center justify-center leading-[1] text-[#b70e0d] f-sourceSerifPro">
+        <span className="text-[3.5vw]">Current Daily Beans Pot</span>
+        <span className="text-[4.5vw]">
+          {formatBeans(dailyBeansPot)} <span className="text-[3vw]">Beans</span>
+        </span>
       </div>
-      <div className="absolute top-[40vw] flex w-[75%] items-center justify-between">
-        {REWARDS.map((item, index) => (
-          <button
-            key={item.rank}
-            type="button"
-            onClick={() => setRank(index)}
-            className={`flex items-center justify-center text-[3.5vw] font-bold transition-colors duration-300 ${index === rank ? "text-[#a80e0f]" : "text-[#363535]"}`}
-            style={{
-              backgroundImage: `url("${index === rank ? prizeTabSelected : prizeTabIdle}")`,
-              width: "14vw",
-              height: "7vw",
-              backgroundSize: "100% 100%",
-            }}
-          >
-            {item.rank}
-          </button>
-        ))}
-      </div>
-      <div
-        key={rank}
-        className="absolute top-[52vw] left-[15vw] flex w-[70%] animate-[fadeIn_0.25s_ease-in-out] items-center justify-center gap-[6vw]"
-      >
-        <img
-          src={rewardImages(FRAME)}
-          alt={FRAME}
-          className="h-auto w-[16vw]"
-          onError={rewardImageError}
-        />
-        <div className="text-left leading-[1]">
-          <p className="text-[2.6vw] font-bold">RANK {rank + 1} REWARD</p>
-          <p className="text-[4.6vw] font-bold">
-            {reward.share}% <span className="text-[3vw]">of Beans Pot</span>
-          </p>
-          <p className="text-[2.6vw] f-tangosansitalic">
-            {FRAME} x{reward.days}
-          </p>
+      <RankButtons
+        selectedRank={selectedRank}
+        handleSelectRank={setSelectedRank}
+      />
+      {reward ? (
+        <div className="absolute bottom-[2vw] left-0 right-0 top-[35vw] m-auto flex h-[32vw] w-[74%] items-center justify-center gap-[1vw]">
+          <RewardCard
+            icon={beanBag}
+            label={`${reward.share}% of Beans Pot`}
+            rankdetails={`RANK ${rankNumber} REWARD`}
+          />
+          <RewardCard
+            icon={rewardImages(FRAME)}
+            label={FRAME}
+            detail={formatDaysLabel(reward.days)}
+            onError={rewardImageError}
+          />
         </div>
-      </div>
+      ) : null}
     </div>
   );
 };

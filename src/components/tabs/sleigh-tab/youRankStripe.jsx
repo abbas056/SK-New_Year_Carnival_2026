@@ -79,7 +79,7 @@ const YouRankStripe = ({
           </span>
           <span className="text-[2.2vw] font-bold f-sourceSerifPro">
             {hasEstimate ? (
-              <EstAmount kind={kind} amount={amount} />
+              <EstAmount amount={amount} showBeanIcon={tab === "sleigh"} />
             ) : (
               `${myRank?.userScore ?? ""} m`
             )}

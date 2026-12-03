@@ -200,7 +200,7 @@ const DailyCheckinPopup = ({ onClose }) => {
                   backgroundImage: `url("${checkinBottomBoxBase}")`,
                   backgroundSize: "100% 100%",
                   width: "35%",
-                  height: "22vw",
+                  height: "24vw",
                 }}
               >
                 <Pill
@@ -209,9 +209,9 @@ const DailyCheckinPopup = ({ onClose }) => {
                 >
                   {m.daysLabel}
                 </Pill>
-                <RewardImg name={m.name} className="w-[12vw]" />
-                <p className="text-center text-[2vw] leading-tight text-[#b70e0d] f-tangosans">
-                  {m.duration}-Day Reward
+                <RewardImg name={m.name} className="w-[11vw] h-auto" />
+                <p className="w-[80%] text-center text-[2vw] font-semibold leading-[1] text-[#b70e0d] f-tangosans">
+                  {m.name}
                 </p>
                 <Pill
                   bg={greenPillBase}

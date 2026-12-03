@@ -141,12 +141,12 @@ const HuntGame = ({
               backgroundImage: `url(${checkinBottomBoxBase})`,
               backgroundSize: "100% 100%",
             }}
-            className="flex h-[16vw] w-[25%] flex-col items-center justify-center px-1 pt-1 text-[1.5vw] leading-[1] text-[#b7100d] f-tangosansitalic gap-[0.5vw]"
+            className="flex h-[20vw] w-[30%] flex-col items-center justify-center px-1 pt-1 text-[1.5vw] leading-[1] text-[#b7100d] f-tangosansitalic gap-1"
           >
             <img
               src={rewardSrc(reward.desc)}
               alt=""
-              className="inline h-auto w-[9vw]"
+              className="inline h-auto w-[10vw]"
               onError={rewardImageError}
             />
             <span className="flex w-full items-center justify-center px-1 text-center">
@@ -428,7 +428,7 @@ const HuntGame = ({
         >
           {TILES.map((id) => {
             const open = exploredSet.has(id);
-            const locked = open || busy || disable;
+            const locked = open || busy || disable || food < 1;
             return (
               <button
                 type="button"
@@ -477,7 +477,7 @@ const HuntGame = ({
         pool={pool}
         text={hint}
         explored={explored.length}
-        disabled={busy || disable}
+        disabled={busy || disable || food < 1}
         onExplore={() => play()}
       />
       {eventPopup && (

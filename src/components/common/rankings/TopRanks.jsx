@@ -73,8 +73,9 @@ const TopRanks = ({ topRanksData, dailyBeansPot }) => {
             </span>
             <span className="text-[2.4vw]">
               <EstAmount
-                kind="beans"
                 amount={dailyRankBeans(ranksData.index, dailyBeansPot)}
+                showBeanIcon
+                showbgColor
               />
             </span>
           </div>
@@ -88,7 +89,7 @@ const TopRanks = ({ topRanksData, dailyBeansPot }) => {
         <RanksBox
           key={rank.index}
           ranksData={rank}
-          myScore={topRanksData?.myScore}
+          myScore={rank?.userScore}
           dailyBeansPot={dailyBeansPot}
         />
       ))}

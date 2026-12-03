@@ -1,9 +1,12 @@
 import React from "react";
 
 const Footer = () => {
+  const isIos = !window.UA?.android;
+
   return (
-    <div className="text-[3vw] f-sourceSerifPro font-semibold text-center mt-4">
-      New Year Carnival . 2026
+    <div className="text-[3vw] f-sourceSerifPro font-semibold text-center pb-4">
+      <p>All Rights Reserved</p>
+      {isIos ? <p>Unrelated to Apple Inc.</p> : null}{" "}
     </div>
   );
 };

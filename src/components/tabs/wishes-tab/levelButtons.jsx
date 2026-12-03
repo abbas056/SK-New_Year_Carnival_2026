@@ -23,7 +23,7 @@ const LevelButtons = ({ activeLevel, onSelect, className, width = 65 }) => {
     <div
       className={
         className ||
-        "flex items-center justify-center m-auto px-4 pt-3 relative z-10"
+        "flex items-center justify-center m-auto px-4 pt-3 relative"
       }
       style={{
         backgroundImage: `url("${wishLevelBase}")`,

@@ -11,6 +11,7 @@ import Footer from "./components/common/footer";
 import GuidePopup from "./components/common/guide-popup";
 import DailyCheckinPopup from "./components/common/dailyCheckin-popup";
 import LanguageBar from "./components/common/LanguageBar";
+import ScrollToTop from "./components/common/ScrollToTop";
 import { overFlowAuto, overFlowHidden } from "./js/helpers";
 import {
   sleighBg,
@@ -174,6 +175,7 @@ function App() {
               <ActiveTab />
               <Footer />
             </div>
+            <ScrollToTop />
           </div>
         </div>
       </GiftSubTabContext.Provider>
