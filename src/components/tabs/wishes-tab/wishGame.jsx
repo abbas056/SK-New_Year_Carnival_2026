@@ -9,6 +9,7 @@ import { ApiContext } from "../../api/services";
 import { baserUrl } from "../../../baserUrl";
 import {
   callApi,
+  formatRewardLabel,
   overFlowAuto,
   overFlowHidden,
   rewardImageError,
@@ -19,14 +20,13 @@ import {
   wishMascot,
   wishTreeShake,
   checkinBottomBoxBase,
-  gamePopupTitleBig,
   titleNotEnoughWishChances,
   titleWishGranted,
   titleNewYearWishComplete,
   titleoops,
 } from "../../../utils/images";
 
-const SHAKE_MS = 5000;
+const SHAKE_MS = 4000;
 
 const TreeShake = ({ play, onStart }) => {
   const canvasRef = useRef(null);
@@ -83,8 +83,8 @@ const WishGame = () => {
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
-  const showPopup = (popupHead, popupBody) => {
-    setPopup({ popupHead, popupBody });
+  const showPopup = (popupHead, popupBody, headText) => {
+    setPopup({ popupHead, popupBody, headText });
     setAlert(true);
     overFlowHidden();
   };
@@ -109,7 +109,7 @@ const WishGame = () => {
           onError={rewardImageError}
         />
         <span className="text-center flex items-center justify-center w-full px-2">
-          {formatCount(reward?.count)} {reward?.desc}
+          {formatRewardLabel(reward)}
         </span>
       </div>
     ));
@@ -117,31 +117,48 @@ const WishGame = () => {
 
   const showSuccessPopup = (data) => {
     const wishes = Number(data?.playCount) || Number(input) || 1;
-    const bags = Number(data?.beanBagCount) || 0;
-    const level = data?.poolLevel ?? "-";
+    // API: unlockedBags holds the bag count value(s), e.g. [4] → show 4
+    const rawBags = data?.unlockedBags;
+    const bags = (
+      Array.isArray(rawBags) ? rawBags : rawBags != null ? [rawBags] : []
+    ).reduce((sum, bag) => {
+      if (bag == null) return sum;
+      if (typeof bag === "object") {
+        return sum + (Number(bag.count ?? bag.bagSeq ?? bag.id) || 0);
+      }
+      return sum + (Number(bag) || 0);
+    }, 0);
+    const gemsTotal = Number(data?.gemsTotal) || 0;
+    const rewardList = [...(data?.rewardList || [])];
+    const hasGemsReward = rewardList.some(
+      (reward) => String(reward?.desc || "").toLowerCase() === "gems",
+    );
+    if (gemsTotal > 0 && !hasGemsReward) {
+      rewardList.unshift({ desc: "Gems", count: gemsTotal });
+    }
+    const level = data?.finalLevel ?? "-";
     const batch = wishes > 1;
+    const hasUnlock = bags > 0;
     const intro = batch
       ? `Amazing! You've successfully completed ${formatCount(wishes)} wishes! You've received`
       : "Congratulations! Your New Year Wish has been granted! You've received";
-    const bagLine =
-      bags > 0
-        ? `along with ${formatCount(bags)} Bean Bag${bags > 1 ? "s" : ""} that you can send as gifts to your viewers!`
-        : "";
-    const ending =
-      bags > 0
-        ? `Current Wish Pool: Lv. ${level}. Keep making wishes to unlock more festive surprises, and don't forget to send your Bean Bags!`
-        : `Current Wish Pool: Lv. ${level}. ${
-            batch
-              ? "Keep wishing to unlock more festive surprises and don't forget to claim your Bean Bag!"
-              : "Keep making wishes for more exciting rewards and don't forget to claim your Bean Bag!"
-          }`;
+    const bagLine = hasUnlock
+      ? `along with ${formatCount(bags)} Bean Bag${bags > 1 ? "s" : ""} that you can send as gifts to your viewers!`
+      : "";
+    const ending = hasUnlock
+      ? `Current Wish Pool: Lv. ${level}. Keep making wishes to unlock more festive surprises, and don't forget to send your Bean Bags!`
+      : `Current Wish Pool: Lv. ${level}. ${
+          batch
+            ? "Keep wishing to unlock more festive surprises and don't forget to claim your Bean Bag!"
+            : "Keep making wishes for more exciting rewards and don't forget to claim your Bean Bag!"
+        }`;
 
     showPopup(
       batch ? titleNewYearWishComplete : titleWishGranted,
       <div className="flex flex-col items-center justify-center">
         {intro}
-        <div className="flex items-center justify-center w-full h-[22vw] overflow-y-auto gap-1 flex-wrap my-1">
-          {renderRewards(data?.rewardList)}
+        <div className="flex items-center justify-center w-full h-[30vw] overflow-y-auto gap-1 flex-wrap my-1">
+          {renderRewards(rewardList)}
         </div>
         {bagLine} {ending}
       </div>,
@@ -171,8 +188,9 @@ const WishGame = () => {
     const count = Number(raw);
     if (!/^\d+$/.test(raw) || count < 1 || count > 999) {
       showPopup(
-        titleoops,
+        null,
         "Please enter a whole number between 1 and 999 to make your New Year Wishes.",
+        "Invalid Wish Count!",
       );
       return;
     }
@@ -257,10 +275,11 @@ const WishGame = () => {
         <GeneralEventPopups type={eventPopup} closePopup={closeEventPopup} />
       )}
       {alert && popup && (
-        <div className="overlay flex items-center justify-center z-30">
+        <div className="overlay flex items-center justify-center">
           <GamePopup
             className="w-[100%]"
             popupHead={popup.popupHead}
+            headText={popup.headText}
             popupBody={popup.popupBody}
             popupBodyClassName="text-white text-[3vw] f-tangosans"
             titleSmall={false}

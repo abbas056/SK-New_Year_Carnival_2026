@@ -1,10 +1,6 @@
-import {
-  wishLevelBase,
-  wishLevelSelected,
-  wishLevelUnselected,
-} from "../../../utils/images";
+import { wishLevelSelected, wishLevelUnselected } from "../../../utils/images";
 
-const RankButtons = ({ selectedRank, handleSelectRank }) => {
+const RankButtons = ({ selectedRank, handleSelectRank, isTalent }) => {
   const levels = [
     {
       id: 1,
@@ -29,7 +25,9 @@ const RankButtons = ({ selectedRank, handleSelectRank }) => {
   ];
 
   return (
-    <div className="flex items-center justify-center -mt-3">
+    <div
+      className={`flex items-center justify-center ${isTalent ? "-mt-[18vw]" : "-mt-3"}`}
+    >
       {levels.map((rank, index) => (
         <button
           onClick={() => handleSelectRank(rank.rank)}

@@ -6,15 +6,12 @@ import {
   cookiesIcon,
   jalebiIcon,
   nextArrow,
-  giftHuntBase,
-  getTreatsBtn,
 } from "../../../utils/images";
 import { ApiContext } from "../../api/services";
 
 const GiftHuntStripe = ({ giftSubTab }) => {
   const { userInfo } = useContext(ApiContext) || {};
-
-  const { tab, setTab } = useTab();
+  const { setTab } = useTab();
   const giftHuntDetails = (icon, text, value) => {
     return (
       <div className="flex items-center justify-center text-[#a80e0f] text-[5vw]">
@@ -30,32 +27,37 @@ const GiftHuntStripe = ({ giftSubTab }) => {
   };
   return (
     <div
-      className={`flex items-center justify-center text-[#a80e0f] gap-6 pt-4 m-auto ${giftSubTab === "gift" ? "-mt-3" : ""}`}
+      className="flex items-center justify-center text-[#a80e0f] gap-6 pt-4 m-auto -mt-4"
       style={{
-        backgroundImage: `url("${giftSubTab === "gift" ? giftHuntBase : giftHuntStripBase}")`,
-        width: giftSubTab === "gift" ? "70%" : "90%",
-        height: giftSubTab === "gift" ? "25vw" : "27vw",
+        backgroundImage: `url("${giftHuntStripBase}")`,
+        width: "90%",
+        height: "28vw",
         backgroundSize: "100% 100%",
       }}
     >
       {giftHuntDetails(cookiesIcon, "Cookies", userInfo?.cookieCount ?? 0)}
       {giftHuntDetails(jalebiIcon, "Jalebi", userInfo?.jalebiCount ?? 0)}
-      {giftSubTab !== "gift" && (
-        <button
-          type="button"
-          onClick={() => setTab("gift")}
-          className="flex items-center justify-center cursor-pointer f-sourceSerifPro pr-2 px-2 text-[#a80e0f] text-[3.5vw] ml-3"
-          style={{
-            backgroundImage: `url("${giftHuntChip}")`,
-            width: "25vw",
-            height: "10vw",
-            backgroundSize: "100% 100%",
-          }}
-        >
-          {giftSubTab === "grand" ? "Get Treat" : "Gift Hunt"}
-          <img className="w-[3vw] h-auto" src={nextArrow} alt="Next Arrow" />
-        </button>
-      )}
+
+      <button
+        type="button"
+        onClick={() =>
+          setTab(
+            giftSubTab === "grand" || giftSubTab === "gift" ? "sleigh" : "gift",
+          )
+        }
+        className="flex items-center justify-center cursor-pointer f-sourceSerifPro pr-2 px-2 text-[#a80e0f] text-[3.2vw] ml-3"
+        style={{
+          backgroundImage: `url("${giftHuntChip}")`,
+          width: "23vw",
+          height: "9vw",
+          backgroundSize: "100% 100%",
+        }}
+      >
+        {giftSubTab === "grand" || giftSubTab === "gift"
+          ? "Get Treat"
+          : "Gift Hunt"}
+        <img className="w-[3vw] h-auto" src={nextArrow} alt="Next Arrow" />
+      </button>
     </div>
   );
 };

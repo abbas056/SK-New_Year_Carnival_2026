@@ -1,22 +1,13 @@
 import { useEffect } from "react";
-import {
-  captureImageError,
-  estRewards,
-  overFlowAuto,
-  overFlowHidden,
-} from "../../../js/helpers";
+import { overFlowAuto, overFlowHidden } from "../../../js/helpers";
 import {
   leaderboardBg,
   leaderboardTitle,
-  continueBtn,
   rankTopTextBase,
 } from "../../../utils/images";
 import CrossButton from "../crossButton";
 import RestRankings from "./RestRankings";
-import ContinueBtn from "../continueBtn";
 import NoDataFound from "./../noDataFound";
-
-const formatScore = (n) => Number(n || 0).toLocaleString("en-US");
 
 const FullRankingPopup = ({
   onClose,
@@ -26,9 +17,9 @@ const FullRankingPopup = ({
   pot,
   dailyBeansPot,
   isUserRankingTab,
+  estLabel = "Est. Reward",
 }) => {
   const list = sleightRankingsData?.list || [];
-  console.log("list", list);
   useEffect(() => {
     overFlowHidden();
     return overFlowAuto;
@@ -69,7 +60,7 @@ const FullRankingPopup = ({
                 ? "Distance"
                 : "Beans"}
           </span>
-          <span>Est. reward </span>
+          <span>{estLabel}</span>
         </div>
         {sleightRankingsData?.count === 0 ? (
           <>
@@ -87,6 +78,7 @@ const FullRankingPopup = ({
               pot={pot}
               dailyBeansPot={dailyBeansPot}
               isUserRankingTab={isUserRankingTab}
+              estLabel={estLabel}
             />
           </div>
         )}
@@ -95,7 +87,7 @@ const FullRankingPopup = ({
           buttonclasses="absolute -top-[5vw] right-[5vw]"
           imgClasses="w-[10vw] h-auto"
         />
-        <ContinueBtn onClick={onClose} />
+        {/* <ContinueBtn onClick={onClose} /> */}
       </div>
     </div>
   );

@@ -16,35 +16,50 @@ import wishesRewardPopup from "../../../js/wishesRewards.json";
 const parseCount = (value) =>
   Number(String(value ?? "").replace(/,/g, "")) || 0;
 
-const packetMatches = (packet, row) => {
-  const wishes = parseCount(row.wishes);
-  const beans = parseCount(row.beans);
+const packetMatches = (packet, row, index) => {
   if (packet == null) return false;
+  const beans = parseCount(row.beans);
+  const shares = parseCount(row.shares);
   if (typeof packet === "number" || typeof packet === "string") {
     const value = parseCount(packet);
-    return value === wishes || value === beans;
+    return value === beans || value === shares || value === index + 1;
   }
-  const packetWishes = parseCount(
-    packet.wishes ??
-      packet.wishCount ??
-      packet.completedWishes ??
-      packet.wish ??
-      packet.needWishes,
-  );
+  const bagSeq = Number(packet.bagSeq);
+  if (bagSeq > 0 && bagSeq === index + 1) return true;
   const packetBeans = parseCount(
-    packet.beans ?? packet.beanCount ?? packet.beansPerBag ?? packet.bean,
+    packet.amount ??
+      packet.beans ??
+      packet.beanCount ??
+      packet.beansPerBag ??
+      packet.bean,
+  );
+  const packetShares = parseCount(
+    packet.count ?? packet.shares ?? packet.shareCount,
   );
   return (
-    (packetWishes > 0 && packetWishes === wishes) ||
-    (packetBeans > 0 && packetBeans === beans)
+    (packetBeans > 0 && packetBeans === beans) ||
+    (packetShares > 0 && packetShares === shares)
   );
 };
 
 const BeanBagUnlocks = () => {
   const { userInfo } = useContext(ApiContext);
-  const pending = userInfo?.wishInfo?.pendingRedPackets ?? [];
-  const wishesBox = (rewImg, wishesCount, beanCount, shares, pendingBag) => {
-    const status = pendingBag ? "Pending next stream" : "Locked";
+  const wishInfo = userInfo?.wishInfo;
+  const pending = wishInfo?.pendingRedPackets ?? [];
+  const wishCompleted = Number(wishInfo?.wishCompleted) || 0;
+  const wishesBox = (
+    rewImg,
+    wishesCount,
+    beanCount,
+    shares,
+    pendingBag,
+    unlocked,
+  ) => {
+    const status = pendingBag
+      ? "Pending next stream"
+      : unlocked
+        ? "Unlocked"
+        : "Locked";
     return (
       <div
         key={wishesCount}
@@ -52,7 +67,7 @@ const BeanBagUnlocks = () => {
         style={{ width: "45%", height: "22vw" }}
       >
         <div
-          className={`relative flex h-full w-full items-center justify-center m-auto ${pendingBag ? "" : "grayscale"}`}
+          className={`relative flex h-full w-full items-center justify-center m-auto ${unlocked ? "" : "grayscale"}`}
           style={{
             backgroundImage: `url("${innerBox}")`,
             backgroundSize: "100% 100%",
@@ -108,7 +123,7 @@ const BeanBagUnlocks = () => {
             {status}
           </div>
         </div>
-        {!pendingBag && (
+        {!unlocked && (
           <img
             src={wishLock}
             alt="lock"
@@ -134,15 +149,21 @@ const BeanBagUnlocks = () => {
         alt="Bean Bag Unlocks Title"
       />
       <div className="flex items-center justify-center m-auto w-[70%] flex-wrap gap-2">
-        {wishesRewardPopup.beanBags.rows.map((row) =>
-          wishesBox(
+        {wishesRewardPopup.beanBags.rows.map((row, index) => {
+          const pendingBag = pending.some((packet) =>
+            packetMatches(packet, row, index),
+          );
+          const unlocked =
+            pendingBag || wishCompleted >= parseCount(row.wishes);
+          return wishesBox(
             beanBag,
             row.wishes,
             row.beans,
             row.shares,
-            pending.some((packet) => packetMatches(packet, row)),
-          ),
-        )}
+            pendingBag,
+            unlocked,
+          );
+        })}
       </div>
     </div>
   );

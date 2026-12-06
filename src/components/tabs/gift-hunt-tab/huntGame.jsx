@@ -8,6 +8,7 @@ import { ApiContext } from "../../api/services";
 import { baserUrl } from "../../../baserUrl";
 import {
   callApi,
+  formatRewardLabel,
   overFlowAuto,
   overFlowHidden,
   rewardImageError,
@@ -150,7 +151,7 @@ const HuntGame = ({
               onError={rewardImageError}
             />
             <span className="flex w-full items-center justify-center px-1 text-center">
-              {formatCount(reward.count)} {reward.desc}
+              {formatRewardLabel(reward)}
             </span>
           </div>
         ))}
@@ -162,7 +163,9 @@ const HuntGame = ({
     const total = rewardList
       .filter((reward) => reward?.desc === "Beans" || reward?.type === 1)
       .reduce((sum, reward) => sum + Number(reward?.count || 0), 0);
-    return total > 0 ? `${formatCount(total)} Beans` : "a hidden gift reward";
+    return total > 0
+      ? formatRewardLabel({ desc: "Beans", count: total })
+      : "a hidden gift reward";
   };
 
   const showNotEnough = () => {
@@ -484,7 +487,7 @@ const HuntGame = ({
         <GeneralEventPopups type={eventPopup} closePopup={closeEventPopup} />
       )}
       {alert && popup && (
-        <div className="overlay z-30 flex items-center justify-center">
+        <div className="overlay flex items-center justify-center">
           <GamePopup
             className="w-[100%]"
             popupHead={popup.popupHead}

@@ -54,6 +54,8 @@ const SleighLeaderboard = () => {
   }
   const dateLabel = formatUtcDateLabel(labelDate);
   const dailyBeansPot = getDailyPot(userInfo?.dailyPots, labelDate);
+  const isPreviousDay = selectedDay !== "button1";
+  const estLabel = isPreviousDay ? "Beans won" : "Est. Reward";
 
   const myRank = sleightRankingsData?.list?.find(
     (ranking) => Number(myUserId) === Number(ranking.userId),
@@ -137,6 +139,7 @@ const SleighLeaderboard = () => {
             <TopRanks
               topRanksData={sleightRankingsData}
               dailyBeansPot={dailyBeansPot}
+              estLabel={estLabel}
             />
             <RestRankings
               restRankingsData={sleightRankingsData?.list?.slice(3, 5)}
@@ -144,6 +147,7 @@ const SleighLeaderboard = () => {
               tab="sleigh"
               dailyBeansPot={dailyBeansPot}
               startRank={4}
+              estLabel={estLabel}
             />
             {myRank && (
               <YouRankStripe
@@ -153,6 +157,7 @@ const SleighLeaderboard = () => {
                 dailyBeansPot={dailyBeansPot}
                 level={sleightRankingsData?.list[myRankIndex]?.userLevel}
                 levelUrl={userLevelUrl}
+                estLabel={estLabel}
               />
             )}
           </>
@@ -190,6 +195,7 @@ const SleighLeaderboard = () => {
           sleightRankingsData={sleightRankingsData}
           tab="sleigh"
           dailyBeansPot={dailyBeansPot}
+          estLabel={estLabel}
         />
       )}
     </div>

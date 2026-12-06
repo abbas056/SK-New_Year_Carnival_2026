@@ -6,9 +6,10 @@ import {
   unknownimg,
 } from "../../../utils/images";
 import { talentRankRewards } from "../../../js/data";
-import { dailyRankBeans } from "../../../js/helpers";
+import { dailyRankBeans, goTo } from "../../../js/helpers";
 import EstAmount from "../../common/rankings/estAmount";
 import { TabContext } from "../../../tabContext";
+import { ApiContext } from "../../api/services";
 
 const YouRankStripe = ({
   myRank,
@@ -18,8 +19,11 @@ const YouRankStripe = ({
   dailyBeansPot,
   level,
   levelUrl,
+  estLabel = "Est. Reward",
 }) => {
   const { tab } = useContext(TabContext);
+  const { isLive, userId } = useContext(ApiContext) || {};
+  const targetUserId = myRank?.userId ?? userId;
   const listedRank = Number(myRank?.ranking);
   const place =
     listedRank > 0 ? listedRank : myRankIndex >= 0 ? myRankIndex + 1 : 0;
@@ -52,6 +56,9 @@ const YouRankStripe = ({
       />
 
       <div
+        onClick={() => {
+          goTo(isLive, targetUserId, targetUserId);
+        }}
         className="flex items-center justify-center ml-3"
         style={{
           backgroundImage: `url("${fourthFrame}")`,
@@ -60,7 +67,11 @@ const YouRankStripe = ({
           height: "11.5vw",
         }}
       >
-        <img src={unknownimg} alt="ranking.name" className="w-[9vw] h-[9vw]" />
+        <img
+          src={myRank?.portrait || unknownimg}
+          alt="ranking.name"
+          className="w-[9vw] h-[9vw] rounded-full"
+        />
       </div>
       <div
         className={`flex items-start justify-start text-left text-[3.5vw] font-bold f-sourceSerifPro leading-none ml-1 mt-1 gap-0.5`}
@@ -75,7 +86,7 @@ const YouRankStripe = ({
       {(!hasEstimate || inPot) && (
         <div className="absolute right-5 flex flex-col items-start justify-start leading-[1]">
           <span className="text-[2vw] font-normal f-tangosansitalic">
-            Est. Reward
+            {estLabel}
           </span>
           <span className="text-[2.2vw] font-bold f-sourceSerifPro">
             {hasEstimate ? (

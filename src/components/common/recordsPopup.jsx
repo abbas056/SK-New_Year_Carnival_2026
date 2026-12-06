@@ -122,7 +122,11 @@ const RewardCard = ({ reward }) => (
         WebkitBoxOrient: "vertical",
       }}
     >
-      {formatCount(reward?.count)} {reward?.desc}
+      {/^beans$/i.test(String(reward?.desc || "").trim()) || isGems(reward)
+        ? `x${formatCount(reward?.count)} ${reward?.desc}`
+        : `${reward?.desc} x${formatCount(reward?.count)} ${
+            Number(reward?.count) === 1 ? "day" : "days"
+          }`}
     </span>
   </div>
 );
@@ -278,9 +282,10 @@ const RecordsPopup = ({ type, onClose }) => {
           <button
             type="button"
             onClick={() => setViewing(wish)}
-            className="rounded-[1.2vw] border border-[#bd9550] bg-gradient-to-b from-[#f8e3b3] to-[#e4bd72] px-[1.2vw] py-[1vw] text-[1.7vw] font-bold leading-[1.15] text-[#26465e] f-sourceSerifPro"
+            className="rounded-[1.2vw] border border-[#bd9550] bg-gradient-to-b from-[#f8e3b3] to-[#e4bd72] px-[1.5vw] py-[1vw] text-[2.2vw] font-bold leading-[1.15] text-[#26465e] f-sourceSerifPro"
           >
-            View Rewards ›
+            <span>View Rewards</span>
+            <span>›</span>
           </button>
         );
       }

@@ -3,6 +3,7 @@ import GameButtonSection from "./gameButtonSection";
 import GameAnimation from "./gameAnimation";
 import {
   callApi,
+  formatRewardLabel,
   overFlowAuto,
   overFlowHidden,
   rewardImageError,
@@ -67,7 +68,7 @@ const SleighGame = () => {
           onError={rewardImageError}
         />
         <span className="text-center flex items-center justify-center w-full px-2">
-          {formatCount(reward?.count)} {reward?.desc}
+          {formatRewardLabel(reward)}
         </span>
       </div>
     ));

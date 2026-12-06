@@ -5,9 +5,10 @@ import {
   giftHuntTickertapeBase,
   giftHuntTickertapeFrame,
 } from "../../utils/images";
+import { goTo } from "../../js/helpers";
 
 function Marque() {
-  const { winnerRankInfo } = useContext(ApiContext);
+  const { winnerRankInfo, isLive } = useContext(ApiContext);
   const winners = Array.isArray(winnerRankInfo)
     ? winnerRankInfo
     : winnerRankInfo?.list || [];
@@ -36,6 +37,9 @@ function Marque() {
               }}
             >
               <div
+                onClick={() => {
+                  goTo(isLive, item.userId, item.userId);
+                }}
                 className="flex items-center justify-center -ml-1"
                 style={{
                   backgroundImage: `url("${giftHuntTickertapeFrame}")`,

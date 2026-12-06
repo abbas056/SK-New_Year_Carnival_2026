@@ -33,7 +33,7 @@ const ScrollToTop = () => {
       type="button"
       aria-label="Scroll to top"
       onClick={goTop}
-      className="fixed bottom-[8vw] right-[4vw] z-[40] flex items-center justify-center"
+      className="fixed bottom-[8vw] right-[4vw] z-[20] flex items-center justify-center"
     >
       <img
         src={arrowDown}

@@ -1,9 +1,5 @@
 import React from "react";
-import {
-  gamePopupBg,
-  gamePopupTitleBig,
-  gamePopupTitleSmall,
-} from "../../utils/images";
+import { gamePopupBg, gamePopupTitleBig } from "../../utils/images";
 import { CurvedText } from "../../js/helpers";
 import CrossButton from "./crossButton";
 
@@ -13,7 +9,6 @@ const GamePopup = ({
   headText,
   popupBody,
   popupBodyClassName,
-  titleSmall,
   closePopup,
 }) => {
   const curveId = `curve-${String(headText || popupHead || "title").replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -47,16 +42,21 @@ const GamePopup = ({
       </div> */}
       {headText ? (
         <div
-          className="absolute -top-[10vw] left-1/2 z-[1] flex w-[70%] -translate-x-1/2 items-center justify-center px-[8%] pb-[3vw] pt-[8vw] text-center"
+          className="absolute -top-[10vw] left-1/2 z-[1] w-[70%] -translate-x-1/2"
           style={{
             backgroundImage: `url(${gamePopupTitleBig})`,
             backgroundSize: "100% 100%",
             aspectRatio: "407 / 171",
           }}
         >
-          <span className="f-sourceSerifPro text-[3.2vw] font-bold leading-[1.05] text-[#fae6c2]">
-            {headText}
-          </span>
+          <CurvedText
+            id={curveId}
+            text={headText}
+            color="#fae6c2"
+            fontSize="22"
+            curve={22}
+            className="absolute bottom-[16%] left-0 h-auto w-[88%]"
+          />
         </div>
       ) : (
         <img

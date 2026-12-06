@@ -8,6 +8,7 @@ import {
   infoTextBase,
   beanBag,
   titleTalentRankRewards,
+  talentRankRewardsBase,
 } from "../../../utils/images";
 import {
   talentRankItems,
@@ -37,41 +38,48 @@ const RankingRewards = ({ board = "user", overallPot = 0 }) => {
     <div
       className="flex flex-col items-center justify-center m-auto relative"
       style={{
-        backgroundImage: `url("${rankRewardsBase}")`,
+        backgroundImage: `url("${isTalent ? talentRankRewardsBase : rankRewardsBase}")`,
         backgroundSize: "100% 100%",
         width: "100%",
-        height: "85vw",
+        height: `${isTalent ? "75vw" : "85vw"}`,
       }}
     >
       <img
         src={isTalent ? titleTalentRankRewards : userRankRewardsTitle}
         alt="userRankRewardsTitle"
-        className="w-[60%] h-auto absolute -top-3 m-auto"
+        className={`${isTalent ? "w-[70%]" : "w-[60%]"} h-auto absolute -top-3 m-auto`}
       />
-      <img
-        src={beanBag}
-        alt=""
-        className="absolute top-[17vw] left-[19vw] w-[15vw] h-auto object-contain"
-      />
-      <div className="flex flex-col items-center justify-center absolute top-[24vw] right-[21vw] text-[#b70e0d] f-sourceSerifPro leading-[1]">
-        <span className="text-[3.5vw]">Current Overall Beans Pot</span>
-        <span className="text-[5vw]">
-          {Number(overallPot || 0).toLocaleString("en-US")}{" "}
-          <span className="text-[3vw]">Beans</span>
-        </span>
-      </div>
+      {!isTalent ? (
+        <>
+          <img
+            src={beanBag}
+            alt=""
+            className="absolute top-[17vw] left-[19vw] w-[15vw] h-auto object-contain"
+          />
+          <div className="flex flex-col items-center justify-center absolute top-[24vw] right-[21vw] text-[#b70e0d] f-sourceSerifPro leading-[1]">
+            <span className="text-[3.5vw]">Current Overall Beans Pot</span>
+            <span className="text-[5vw]">
+              {Number(overallPot || 0).toLocaleString("en-US")}{" "}
+              <span className="text-[3vw]">Beans</span>
+            </span>
+          </div>
+        </>
+      ) : null}
       <RankButtons
         selectedRank={selectedRank}
         handleSelectRank={setSelectedRank}
+        isTalent={isTalent}
       />
       {rankReward ? (
-        <div className="flex flex-col items-center justify-center absolute top-[25vw] w-[70%] h-[32vw] m-auto left-0 right-0 bottom-[-12vw]">
+        <div
+          className={`flex flex-col items-center justify-center absolute top-[25vw] w-[70%] h-[32vw] m-auto left-0 right-0 ${isTalent ? "bottom-[2vw]" : "bottom-[-12vw]"}`}
+        >
           <div
             className="flex items-center justify-center pt-2 -mt-2 gap-[0.5vw]"
             style={{
               backgroundImage: `url("${infoTextBase}")`,
               backgroundSize: "100% 100%",
-              width: "75%",
+              width: "85%",
               height: "16vw",
             }}
           >

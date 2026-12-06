@@ -194,6 +194,7 @@ import rankingsBg from "../assets/ranking_tab/New Year Carnival Tab 4 (Rankings)
 import userRankingIcon from "../assets/ranking_tab/User Ranking Icon.png";
 import talentRankingIcon from "../assets/ranking_tab/Talent Rankig Icon.png";
 import rankTopTextBase from "../assets/ranking_tab/top text Base.png";
+import talentRankRewardsBase from "../assets/ranking_tab/Talent Rank Rewards Base.png";
 
 /* 3. Leaderboard */
 import rankLeaderboardBase from "../assets/ranking_tab/Leaderboard Base.png";
@@ -294,6 +295,7 @@ export {
   titleNotEnoughJalebi,
   titleExplorationComplete,
   grandHuntTile,
+  talentRankRewardsBase,
   titleoops,
   titleNotEnoughWishChances,
   tableBase,

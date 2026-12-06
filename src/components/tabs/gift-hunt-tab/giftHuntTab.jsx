@@ -23,7 +23,7 @@ const GiftHuntTab = () => {
 
   return (
     <div>
-      {shownGift === "grand" && <Marque />}
+      <Marque />
       <div style={stageStyle}>
         {shownGift === "grand" && (
           <div

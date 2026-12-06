@@ -27,6 +27,7 @@ const RestRankings = ({
   startRank = 1,
   isUserRankingTab,
   tab,
+  estLabel = "Est. Reward",
 }) => {
   const { isLive } = useContext(ApiContext);
   const { subTab } = useContext(GiftSubTabContext);
@@ -120,7 +121,7 @@ const RestRankings = ({
               <div className="absolute right-[5vw] top-[7vw] flex flex-col items-start justify-start leading-[1]">
                 {tab === "sleigh" && (
                   <span className="text-[1.6vw] font-normal f-tangosansitalic">
-                    Est. Reward
+                    {estLabel}
                   </span>
                 )}
                 <span className="text-[2.4vw] font-bold f-sourceSerifPro">

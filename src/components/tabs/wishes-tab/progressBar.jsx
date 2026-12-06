@@ -6,15 +6,26 @@ import {
 } from "../../../utils/images";
 import { ApiContext } from "../../api/services";
 
+// Doc 4.2: total wishes to complete each level
+const LEVEL_TARGET = { 1: 10, 2: 50, 3: 100, 4: 200 };
+
+const milestoneFor = (completed) => {
+  if (completed < 10) return { level: 1, target: LEVEL_TARGET[1] };
+  if (completed < 50) return { level: 2, target: LEVEL_TARGET[2] };
+  if (completed < 100) return { level: 3, target: LEVEL_TARGET[3] };
+  if (completed < 200) return { level: 4, target: LEVEL_TARGET[4] };
+  return { level: 5, target: 0 };
+};
+
 const ProgressBar = () => {
   const { userInfo } = useContext(ApiContext) || {};
   const wishInfo = userInfo?.wishInfo;
-  const level = Math.min(Math.max(Number(wishInfo?.wishLevel) || 1, 1), 5);
   const completed = Math.max(Number(wishInfo?.wishCompleted) || 0, 0);
-  const target = Math.max(Number(wishInfo?.nextLevelWishes) || 0, 0);
-  const atMax = level >= 5 && (target <= 0 || completed >= target);
-  const remaining = Math.max(target - completed, 0);
-  const ratio = target > 0 ? Math.min(completed / target, 1) : atMax ? 1 : 0;
+  const wishLevel = Math.min(Math.max(Number(wishInfo?.wishLevel) || 1, 1), 5);
+  const { level, target } = milestoneFor(completed);
+  const atMax = level >= 5;
+  const remaining = atMax ? 0 : Math.max(target - completed, 0);
+  const ratio = atMax ? 1 : target > 0 ? Math.min(completed / target, 1) : 0;
   const formatCount = (value) => Number(value || 0).toLocaleString("en-US");
 
   return (
@@ -30,12 +41,15 @@ const ProgressBar = () => {
       <div className="flex flex-col items-center justify-center px-5 w-[80%]">
         <div className="flex w-full items-center justify-between text-[2.2vw] f-tangosans text-[#b70e0d]">
           <span>
-            Completed Wishes {formatCount(completed)}/{formatCount(target)}
+            Completed Wishes{" "}
+            {atMax
+              ? formatCount(completed)
+              : `${formatCount(completed)}/${formatCount(target)}`}
           </span>
           <span>
             {atMax
               ? "Max level"
-              : `${formatCount(remaining)} to Lv.${level + 1}`}
+              : `${formatCount(remaining)} to Lv.${wishLevel}`}
           </span>
         </div>
         <div

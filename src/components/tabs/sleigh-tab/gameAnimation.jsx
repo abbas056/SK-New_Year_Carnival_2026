@@ -14,7 +14,7 @@ import {
   sleigh3Idle,
   sleigh3Moving,
 } from "../../../utils/images";
-import { captureImageError } from "../../../js/helpers";
+import { captureImageError, goTo } from "../../../js/helpers";
 import { ApiContext } from "../../api/services";
 
 const SvgaCanvas = ({ src, play, visible = true, onPaint, className = "" }) => {
@@ -106,6 +106,8 @@ const SleighVisual = ({
 const SleighPortrait = ({
   frame,
   portrait,
+  userId,
+  isLive,
   className,
   style,
   portraitStyle,
@@ -116,6 +118,9 @@ const SleighPortrait = ({
       backgroundImage: `url(${frame})`,
       backgroundSize: "100% 100%",
       ...style,
+    }}
+    onClick={() => {
+      if (userId) goTo(isLive, userId, userId);
     }}
   >
     <img
@@ -129,7 +134,7 @@ const SleighPortrait = ({
 );
 
 const GameAnimation = ({ playing = false }) => {
-  const { userInfo, sleighTodayRanking } = useContext(ApiContext) || {};
+  const { userInfo, sleighTodayRanking, isLive } = useContext(ApiContext) || {};
   const list = sleighTodayRanking?.list || [];
   const myIndex = list.findIndex(
     (item) => Number(item?.userId) === Number(userInfo?.userId),
@@ -164,6 +169,8 @@ const GameAnimation = ({ playing = false }) => {
           <SleighPortrait
             frame={sleigh2Frame}
             portrait={behind?.portrait}
+            userId={behind?.userId}
+            isLive={isLive}
             className="-top-5 left-5"
             style={{ width: "10vw", height: "15vw" }}
             portraitStyle={{
@@ -190,6 +197,8 @@ const GameAnimation = ({ playing = false }) => {
           <SleighPortrait
             frame={sleigh1Frame}
             portrait={mine?.portrait}
+            userId={mine?.userId ?? userInfo?.userId}
+            isLive={isLive}
             className="-top-7 left-5"
             style={{ width: "16vw", height: "18vw" }}
             portraitStyle={{
@@ -211,6 +220,8 @@ const GameAnimation = ({ playing = false }) => {
           <SleighPortrait
             frame={sleigh3Frame}
             portrait={ahead?.portrait}
+            userId={ahead?.userId}
+            isLive={isLive}
             className="-top-5 left-5"
             style={{ width: "10vw", height: "15vw" }}
             portraitStyle={{

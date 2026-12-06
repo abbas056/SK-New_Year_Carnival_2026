@@ -7,17 +7,17 @@ import {
   giftHuntHow3,
 } from "../../../utils/images";
 
-const HowToPlay = () => {
+const HowToPlay = ({ food }) => {
   const list = [
     {
       id: 1,
       image: giftHuntHow1,
-      description: "Tap a hidden tile to use 1 jalebi",
+      description: `Tap a hidden tile to use 1 ${food}`,
     },
     {
       id: 2,
       image: giftHuntHow2,
-      description: "Find the gift ti claim its reward and open a new map",
+      description: "Find the gift to claim its reward and open a new map",
     },
     {
       id: 3,
@@ -33,7 +33,7 @@ const HowToPlay = () => {
         width: "75%",
         height: "22vw",
       }}
-      className="flex flex-col items-start justify-center relative m-auto mt-6 leading-none px-6 pt-2 gap-1"
+      className="flex flex-col items-start justify-center relative m-auto mt-6 leading-none px-6 pt-2 gap-1 font-semibold"
     >
       <img
         className="w-[60%] h-auto absolute -top-10 m-auto left-0 right-0"
@@ -47,7 +47,7 @@ const HowToPlay = () => {
             src={item.image}
             alt={item.description}
           />
-          <span className="text-[2.2vw] text-[#b8110e] f-tangosansitalic leading-[1]">
+          <span className="text-[2.2vw] text-[#b8110e] f-tangosans leading-[1]">
             {item.description}
           </span>
         </div>

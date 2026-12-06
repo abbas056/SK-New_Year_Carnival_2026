@@ -8,9 +8,16 @@ import { ApiContext } from "../../api/services";
 
 const LevelButtons = ({ activeLevel, onSelect, className, width = 65 }) => {
   const { userInfo } = useContext(ApiContext) || {};
-  const wishLevel = Number(userInfo?.wishInfo?.wishLevel) || 1;
-  const isSelected = (level) =>
-    level.id === (activeLevel != null ? activeLevel : wishLevel);
+  const wishLevel = Math.min(
+    Math.max(Number(userInfo?.wishInfo?.wishLevel) || 1, 1),
+    5,
+  );
+  const isSelected = (level) => {
+    // Rewards popup: highlight the level being viewed
+    if (activeLevel != null) return level.id === activeLevel;
+    // Main tab: light up chips up to current wishLevel
+    return level.id <= wishLevel;
+  };
   const levels = [
     { id: 1, level: "Lv.1" },
     { id: 2, level: "Lv.2" },

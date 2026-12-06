@@ -1,6 +1,5 @@
 import axios from "axios";
 import unknown from "../assets/unknown.png";
-import { rewGet } from "./data";
 import { baserUrl } from "../baserUrl";
 import { cookiesIcon, jalebiIcon } from "../utils/images";
 let env = 1;
@@ -61,7 +60,7 @@ export const unsuccessRedeem = (msj) => [
 ];
 
 export const callingApi = async (url, uid, uToken) => {
-  if (env == 0) {
+  if (env === 0) {
     return climb();
   } else {
     var config = {
@@ -88,11 +87,11 @@ export const climb = () => {
 
 export const potvalue = (i, potValue) => {
   let potvalue;
-  if (i == 1) {
+  if (i === 1) {
     potvalue = (potValue * 50) / 100;
-  } else if (i == 2) {
+  } else if (i === 2) {
     potvalue = (potValue * 30) / 100;
-  } else if (i == 3) {
+  } else if (i === 3) {
     potvalue = (potValue * 20) / 100;
   } else {
     potvalue = "";
@@ -146,7 +145,7 @@ export const geteventInfo = () => {
 };
 
 export const callUserGameApi = async (url, uid, uToken) => {
-  if (env == 0) {
+  if (env === 0) {
     return userGame();
   } else {
     var config = {
@@ -180,40 +179,6 @@ export const userGame = () => {
     },
   };
 };
-
-export const bestieBashAlert = (data) => [
-  {
-    headtext: `Ready for Besties Bash!`,
-    txt: (
-      <div className="rewards-box">
-        <span>Whoa! You've collected</span> <br />
-        <div className="rewards">
-          {data?.rewardList.map((i, index) => (
-            <>
-              <span className="c-yellow">
-                {data.friendPoint} Friendship points{" "}
-              </span>
-              & won
-              <div
-                className="rew-inner d-flex fd-column jc-center al-center"
-                key={index}
-              >
-                <span>
-                  <img src={rewGet(i.desc)} />
-                </span>
-                <span className="title c-yellow">
-                  {i.count} Beans
-                  <br />
-                </span>
-              </div>
-            </>
-          ))}
-        </div>
-        <span>Don't forget to complete Friendship Goals daily.</span>
-      </div>
-    ),
-  },
-];
 
 export const estRewards = (rank, potValue) => {
   let estRew;
@@ -535,187 +500,123 @@ export const rewardImageError = (event) => {
   event.currentTarget.src = noRewardImage;
 };
 
-export function rewardImages(rewDesc) {
-  var rewImg;
-  if (
-    rewDesc === "phantom Entrance" ||
-    rewDesc === "Phantom entrance" ||
-    rewDesc === "Phantom Entrance"
-  ) {
-    rewImg = baserUrl + "streamkar/rewards/phantom.png";
-  } else if (
-    rewDesc === "Victory Slide entrance" ||
-    rewDesc === "Victory slide Entrance"
-  ) {
-    rewImg = baserUrl + "streamkar/rewards/victorySlide.png";
-  } else if (rewDesc === "Thunder Audio broadcast theme") {
-    rewImg = baserUrl + "streamkar/rewards/thunderRoomskin.png";
-  } else if (rewDesc === "VIP") {
-    rewImg = baserUrl + "streamkar/rewards/vip.png";
-  } else if (rewDesc === "SVIP") {
-    rewImg = baserUrl + "streamkar/rewards/svip.png";
-  } else if (rewDesc === "Beans" || rewDesc === "beans") {
-    rewImg = baserUrl + "streamkar/rewards/beanbag.png";
-  } else if (rewDesc === "Christmas Cookie") {
-    rewImg = cookiesIcon;
-  } else if (rewDesc === "Jalebi") {
-    rewImg = jalebiIcon;
-  } else if (rewDesc === "Premier Profile Frame") {
-    rewImg = baserUrl + "streamkar/rewards/premierFrame.png";
-  } else if (rewDesc === "Kingpin Profile Frame") {
-    rewImg = baserUrl + "streamkar/rewards/kingpinFrame.png";
-  } else if (rewDesc === "Rusty Ranger entrance") {
-    rewImg = baserUrl + "streamkar/rewards/rustyRanger.png";
-  } else if (rewDesc === "Monarch Audio Theme") {
-    rewImg = baserUrl + "streamkar/rewards/monarchRoom.png";
-  } else if (rewDesc === "Spaceship entrance") {
-    rewImg = baserUrl + "streamkar/rewards/spaceship.png";
-  } else if (rewDesc === "Sea Wolf Profile Frame") {
-    rewImg = baserUrl + "streamkar/rewards/seawolfFrame.png";
-  } else if (rewDesc === "Fury Profile Frame") {
-    rewImg = baserUrl + "streamkar/rewards/furyFrame.png";
-  } else if (rewDesc === "Discoverer Audio Theme") {
-    rewImg = baserUrl + "streamkar/rewards/discovererAudioTheme.png";
-  } else if (rewDesc === "Safari Champion Profile Frame") {
-    rewImg = baserUrl + "streamkar/rewards/safariDesertframe.png";
-  } else if (rewDesc === "Voyager Profile Frame") {
-    rewImg = baserUrl + "streamkar/rewards/voyagerProfileFrame.png";
-  } else if (rewDesc === "Bunny profile frame") {
-    rewImg = baserUrl + "streamkar/rewards/bunnyFrame.gif";
-  } else if (rewDesc === "Fish World audio theme") {
-    rewImg = baserUrl + "streamkar/rewards/fishWorldRoomskin.png";
-  } else if (rewDesc === "Thunder room skin") {
-    rewImg = baserUrl + "streamkar/rewards/thunderRoomskin.png";
-  } else if (rewDesc === "Enchanted frame") {
-    rewImg = baserUrl + "streamkar/rewards/enchantedFrame.png";
-  } else if (rewDesc === "Gold Luxury entrance") {
-    rewImg = baserUrl + "streamkar/rewards/goldLuxury.png";
-  } else if (rewDesc === "Firecracker Frame") {
-    rewImg = baserUrl + "streamkar/rewards/firecrackerProfileFrame.png";
-  } else if (rewDesc === "Ski Legend room skin") {
-    rewImg = baserUrl + "streamkar/rewards/skiLegendRoomSkin.png";
-  } else if (rewDesc === "Ice frame" || rewDesc === "Ice Frame") {
-    rewImg = baserUrl + "streamkar/rewards/iceFrame.png";
-  } else if (rewDesc === "Christmas room skin") {
-    rewImg = baserUrl + "streamkar/rewards/christmasTheme.png";
-  } else if (rewDesc === "Frosty Frame") {
-    rewImg = baserUrl + "streamkar/rewards/frostyFrame.png";
-  } else if (rewDesc === "Sea Wolf room skin") {
-    rewImg = baserUrl + "streamkar/rewards/seaWolfRoomSkin.png";
-  } else if (rewDesc === "Game Master room skin") {
-    rewImg = baserUrl + "streamkar/rewards/gameMasterRoomSkin.png";
-  } else if (rewDesc === "gems") {
-    rewImg = baserUrl + "streamkar/rewards/gems.png";
-  } else if (rewDesc === "MasterMind room skin") {
-    rewImg = baserUrl + "streamkar/rewards/MasterMindRoomSkin.png";
-  } else if (rewDesc === "Game Master Battle frame") {
-    rewImg = baserUrl + "streamkar/rewards/gameMasterFarme.png";
-  } else if (rewDesc === "MasterMind frame") {
-    rewImg = baserUrl + "streamkar/rewards/mastermind.png";
-  } else if (rewDesc === "Bumblebee entrance") {
-    rewImg = baserUrl + "streamkar/rewards/bumblebee.png";
-  } else if (rewDesc === "Enlightening Room Skin") {
-    rewImg = baserUrl + "streamkar/rewards/enlighteningRoom.png";
-  } else if (rewDesc === "Monarch Room Skin") {
-    rewImg = baserUrl + "streamkar/rewards/monarchRoom.png";
-  } else if (rewDesc === "Game Battle frame") {
-    rewImg = baserUrl + "streamkar/rewards/gameMasterFarme.png";
-  } else if (rewDesc === "Blazing frame" || rewDesc === "Blazing Frame") {
-    rewImg = baserUrl + "streamkar/rewards/blazingFrame.png";
-  } else if (
-    rewDesc === "Phoenix entrance" ||
-    rewDesc === "Pheonix entrance" ||
-    rewDesc === "Pheonix entrance "
-  ) {
-    rewImg = baserUrl + "streamkar/rewards/phoenix.png";
-  } else if (rewDesc === "Victorious frame") {
-    rewImg = baserUrl + "streamkar/rewards/victoriousFrame.png";
-  } else if (rewDesc === "Merry Christmas room skin") {
-    rewImg = baserUrl + "streamkar/rewards/meryyChristmasTheme.png";
-  } else if (
-    rewDesc === "Royal Carriage entrance" ||
-    rewDesc === "Royal Carriage Entrance"
-  ) {
-    rewImg = baserUrl + "streamkar/rewards/royalcarriageCarnival.png";
-  } else if (
-    rewDesc === "Snowy Sleigh room skin" ||
-    rewDesc === "Snowy Sleigh Room skin" ||
-    rewDesc === "Snowy Sleigh Room skin (New)" ||
-    rewDesc === "Snowy Sleigh room skin (New)"
-  ) {
-    rewImg = baserUrl + "streamkar/rewards/snowySleighRoomSkin.png";
-  } else if (
-    rewDesc === "Christmas Bell Frame" ||
-    rewDesc === "Christmas Bell frame"
-  ) {
-    rewImg = baserUrl + "streamkar/rewards/christmasBellFrame.png";
-  } else if (
-    rewDesc === "Snowy Sleigh Frame" ||
-    rewDesc === "Snowy Sleigh frame" ||
-    rewDesc === "Snowy Sleigh Frame (New)" ||
-    rewDesc === "Snowy Sleigh frame (New)"
-  ) {
-    rewImg = baserUrl + "streamkar/rewards/snowySleighFrame.png";
-  } else if (
-    rewDesc === "Christmas Bell Room skin" ||
-    rewDesc === "Christmas Bell room skin"
-  ) {
-    rewImg = baserUrl + "streamkar/rewards/christmasBellRoomSkin.png";
-  } else if (rewDesc === "Peacemaker room skin") {
-    rewImg = baserUrl + "streamkar/rewards/peaceMakerRoomSkin.png";
-  } else if (rewDesc === "Brave Heart frame") {
-    rewImg = baserUrl + "streamkar/rewards/braveHeart.png";
-  } else if (rewDesc === "FireBrand room skin") {
-    rewImg = baserUrl + "streamkar/rewards/fireBrandAudioTheme.png";
-  } else if (rewDesc === "Mysterio frame") {
-    rewImg = baserUrl + "streamkar/rewards/mysterioFrame.png";
-  } else if (rewDesc === "Desire room skin") {
-    rewImg = baserUrl + "streamkar/rewards/desireRoomSkin.png";
-  } else if (rewDesc === "Kingpin entrance") {
-    rewImg = baserUrl + "streamkar/rewards/kingspin.png";
-  } else if (rewDesc === "Celebration frame") {
-    rewImg = baserUrl + "streamkar/rewards/celebrationFrame.png";
-  } else if (rewDesc === "Doyen room skin") {
-    rewImg = baserUrl + "streamkar/rewards/doyenRoomskin.png";
-  } else if (rewDesc === "Exquisite frame") {
-    rewImg = baserUrl + "streamkar/rewards/exquisiteFrame.png";
-  } else if (rewDesc === "Solar Flare entrance") {
-    rewImg = baserUrl + "streamkar/rewards/solar.png";
-  } else if (rewDesc === "SK Royal Kingdom entrance") {
-    rewImg = baserUrl + "streamkar/rewards/royalKingdom.png";
-  } else if (rewDesc === "Boss room skin") {
-    rewImg = baserUrl + "streamkar/rewards/bossRoomSkin.png";
-  } else if (rewDesc === "Royalty frame") {
-    rewImg = baserUrl + "streamkar/rewards/royaltiProfileFrame.png";
-  } else if (rewDesc === "Marshallow room skin") {
-    rewImg = baserUrl + "streamkar/rewards/MarshmallowRoomSkin.png";
-  } else if (rewDesc === "Soulmate Frame") {
-    rewImg = baserUrl + "streamkar/rewards/soulmateFrame.png";
-  } else if (rewDesc === "Dazzling Diva entrance") {
-    rewImg = baserUrl + "streamkar/rewards/divaEntrance.png";
-  } else if (rewDesc === "Candy Cane room skin") {
-    rewImg = baserUrl + "streamkar/rewards/candyCaneRoomSkin.png";
-  } else if (rewDesc === "Dance Jockey frame") {
-    rewImg = baserUrl + "streamkar/rewards/danceJockeyFrame.png";
-  } else if (rewDesc === "Masterful Magician Entrance") {
-    rewImg = baserUrl + "streamkar/rewards/masterfulMagician.png";
-  } else if (rewDesc === "Goldrush frame") {
-    rewImg = baserUrl + "streamkar/rewards/goldeRushFrame.png";
-  } else if (rewDesc === "Explorer room skin") {
-    rewImg = baserUrl + "streamkar/rewards/explorerRoomSkin.png";
-  } else if (rewDesc === "Star Performer entrance") {
-    rewImg = baserUrl + "streamkar/rewards/starPerformer.png";
-  } else if (rewDesc === "Victorious room skin") {
-    rewImg = baserUrl + "streamkar/rewards/victoriousRoomSkin.png";
-  } else if (
-    rewDesc === "New Year Champion Frame" ||
-    rewDesc === "New Year Champion frame"
-  ) {
-    rewImg = baserUrl + "streamkar/rewards/newyearChampionFrame.png";
-  } else {
-    rewImg = noRewardImage;
+export const formatRewardLabel = (reward) => {
+  const desc = String(reward?.desc || "Reward").trim();
+  const count = Number(reward?.count || 0);
+  const formatted = count.toLocaleString("en-US");
+  if (/^(beans|gems)$/i.test(desc)) {
+    return `x${formatted} ${desc}`;
   }
-  return rewImg;
+  return `${desc} x${formatted} ${count === 1 ? "day" : "days"}`;
+};
+
+const rewardFile = (file) =>
+  file.startsWith("http") || file.startsWith("data:") || file.startsWith("/")
+    ? file
+    : `${baserUrl}streamkar/rewards/${file}`;
+
+// Case-insensitive API desc → reward file (handles Frosty frame / Monarch room skin, etc.)
+const REWARD_IMAGE_BY_KEY = {
+  "phantom entrance": "phantom.png",
+  "victory slide entrance": "victorySlide.png",
+  "thunder audio broadcast theme": "thunderRoomskin.png",
+  vip: "vip.png",
+  svip: "svip.png",
+  beans: "beanbag.png",
+  gems: "gems.png",
+  "premier profile frame": "premierFrame.png",
+  "kingpin profile frame": "kingpinFrame.png",
+  "rusty ranger entrance": "rustyRanger.png",
+  "monarch audio theme": "monarchRoom.png",
+  "monarch room skin": "monarchRoom.png",
+  "spaceship entrance": "spaceship.png",
+  "sea wolf profile frame": "seawolfFrame.png",
+  "fury profile frame": "furyFrame.png",
+  "discoverer audio theme": "discovererAudioTheme.png",
+  "safari champion profile frame": "safariDesertframe.png",
+  "voyager profile frame": "voyagerProfileFrame.png",
+  "bunny profile frame": "bunnyFrame.gif",
+  "fish world audio theme": "fishWorldRoomskin.png",
+  "thunder room skin": "thunderRoomskin.png",
+  "enchanted frame": "enchantedFrame.png",
+  "gold luxury entrance": "goldLuxury.png",
+  "firecracker frame": "firecrackerProfileFrame.png",
+  "ski legend room skin": "skiLegendRoomSkin.png",
+  "ice frame": "iceFrame.png",
+  "christmas room skin": "christmasTheme.png",
+  "frosty frame": "frostyFrame.png",
+  "sea wolf room skin": "seaWolfRoomSkin.png",
+  "game master room skin": "gameMasterRoomSkin.png",
+  "mastermind room skin": "MasterMindRoomSkin.png",
+  "game master battle frame": "gameMasterFarme.png",
+  "game battle frame": "gameMasterFarme.png",
+  "mastermind frame": "mastermind.png",
+  "bumblebee entrance": "bumblebee.png",
+  "enlightening room skin": "enlighteningRoom.png",
+  "blazing frame": "blazingFrame.png",
+  "phoenix entrance": "phoenix.png",
+  "pheonix entrance": "phoenix.png",
+  "victorious frame": "victoriousFrame.png",
+  "merry christmas room skin": "meryyChristmasTheme.png",
+  "royal carriage entrance": "royalcarriageCarnival.png",
+  "snowy sleigh room skin": "snowySleighRoomSkin.png",
+  "christmas bell frame": "christmasBellFrame.png",
+  "snowy sleigh frame": "snowySleighFrame.png",
+  "christmas bell room skin": "christmasBellRoomSkin.png",
+  "peacemaker room skin": "peaceMakerRoomSkin.png",
+  "brave heart frame": "braveHeart.png",
+  "firebrand room skin": "fireBrandAudioTheme.png",
+  "mysterio frame": "mysterioFrame.png",
+  "desire room skin": "desireRoomSkin.png",
+  "kingpin entrance": "kingspin.png",
+  "celebration frame": "celebrationFrame.png",
+  "doyen room skin": "doyenRoomskin.png",
+  "exquisite frame": "exquisiteFrame.png",
+  "solar flare entrance": "solar.png",
+  "sk royal kingdom entrance": "royalKingdom.png",
+  "boss room skin": "bossRoomSkin.png",
+  "royalty frame": "royaltiProfileFrame.png",
+  "marshallow room skin": "MarshmallowRoomSkin.png",
+  "soulmate frame": "soulmateFrame.png",
+  "dazzling diva entrance": "divaEntrance.png",
+  "candy cane room skin": "candyCaneRoomSkin.png",
+  "dance jockey frame": "danceJockeyFrame.png",
+  "masterful magician entrance": "masterfulMagician.png",
+  "goldrush frame": "goldeRushFrame.png",
+  "explorer room skin": "explorerRoomSkin.png",
+  "star performer entrance": "starPerformer.png",
+  "victorious room skin": "victoriousRoomSkin.png",
+  "new year champion frame": "newyearChampionFrame.png",
+};
+
+export function rewardImages(rewDesc) {
+  const cleaned = String(rewDesc || "")
+    .replace(/\s*\(New\)/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const key = cleaned.toLowerCase();
+
+  if (key === "christmas cookie") return cookiesIcon;
+  if (key === "jalebi") return jalebiIcon;
+
+  const mapped = REWARD_IMAGE_BY_KEY[key];
+  if (mapped) return rewardFile(mapped);
+
+  // Fuzzy fallbacks used by other Streamkar events
+  if (key.includes("frosty") && key.includes("frame")) {
+    return rewardFile("frostyFrame.png");
+  }
+  if (key.includes("monarch") && key.includes("room")) {
+    return rewardFile("monarchRoom.png");
+  }
+  if (key.includes("christmas bell") && key.includes("frame")) {
+    return rewardFile("christmasBellFrame.png");
+  }
+  if (key.includes("christmas bell") && key.includes("room")) {
+    return rewardFile("christmasBellRoomSkin.png");
+  }
+
+  return noRewardImage;
 }
 export const callApi = async (url, uid, uToken) => {
   var config = {

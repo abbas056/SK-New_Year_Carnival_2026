@@ -36,7 +36,7 @@ const GameButtons = ({
         Explored {explored}/9
       </div>
       <div
-        className="flex items-center justify-center f-tangosansitalic text-[2.6vw] m-auto text-[#b8110e] pt-2 -mt-1"
+        className="flex items-center justify-center f-tangosansitalic text-[2.6vw] m-auto text-[#b8110e] pt-2 -mt-3"
         style={{
           backgroundImage: `url("${giftHuntInfoTextBase}")`,
           backgroundSize: "100% 100%",

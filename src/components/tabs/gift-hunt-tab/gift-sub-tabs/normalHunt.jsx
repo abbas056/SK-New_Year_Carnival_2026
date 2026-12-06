@@ -9,14 +9,16 @@ import {
   goToSleighBtn,
 } from "../../../../utils/images";
 import { useTab } from "../../../../tabContext";
+import HowToPlay from "../howToPlay";
 
 const NormalHunt = () => {
   const { tab, setTab } = useTab();
 
   return (
     <>
-      <InfoTextBeans text="Up to 3,000 Beans Hidden Gift Reward" />
+      <InfoTextBeans text="Find the gift . Up to 3,000 Beans" />
       <NormalHuntGame />
+      <HowToPlay food="Cookie" className="mt-7" />
       <HiddenGiftRewards />
       <div
         className="relative z-20 m-auto flex items-center justify-center pb-4 -mt-16"
@@ -31,7 +33,7 @@ const NormalHunt = () => {
           Rewards are sent immediately. <br /> A new map open automatically.
         </span>
       </div>
-      <div
+      {/* <div
         className="m-auto flex items-center justify-center gap-2 -mt-7 px-6 pt-3"
         style={{
           backgroundImage: `url("${sleighRacingBase}")`,
@@ -56,7 +58,7 @@ const NormalHunt = () => {
           alt="Go to Sleigh Button"
           className="w-[30vw] h-auto"
         />
-      </div>
+      </div> */}
     </>
   );
 };
