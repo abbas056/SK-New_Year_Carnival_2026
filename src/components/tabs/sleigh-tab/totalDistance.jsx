@@ -6,6 +6,7 @@ import {
   progressBarEmpty,
   giftIcon,
   progressBarFilled,
+  distanceIcon,
 } from "../../../utils/images";
 import { ApiContext } from "../../api/services";
 const TotalDistance = () => {
@@ -25,7 +26,7 @@ const TotalDistance = () => {
         className="relative flex items-center justify-center text-white f-sourceSerifPro"
         style={{
           backgroundImage: `url("${totalDistanceBase}")`,
-          width: "80%",
+          width: "85%",
           height: "26vw",
           backgroundSize: "100% 100%",
         }}
@@ -35,9 +36,15 @@ const TotalDistance = () => {
           alt="Total Distance"
           className="absolute -top-4 h-auto w-[60%]"
         />
-        <p className="mt-3 text-[8vw] text-[#fccea3] [text-shadow:0_0.35vw_0_#6a3a1c,0_0.7vw_1.2vw_rgba(0,0,0,0.55)]">
-          {totalDistance} m
-        </p>
+        <div className="mt-3 flex items-end justify-center gap-[1vw] text-[7vw] leading-none text-[#fccea3] [text-shadow:0_0.35vw_0_#6a3a1c,0_0.7vw_1.2vw_rgba(0,0,0,0.55)]">
+          <span>{totalDistance.toLocaleString("en-US")}</span>
+          <span className="pb-[0.6vw] text-[4vw]">m</span>
+          <img
+            src={distanceIcon}
+            alt=""
+            className="mb-[0.4vw] h-auto w-[8vw] object-contain"
+          />
+        </div>
       </div>
       <div
         className="flex items-center justify-center relative z-10 -mt-[10vw]"

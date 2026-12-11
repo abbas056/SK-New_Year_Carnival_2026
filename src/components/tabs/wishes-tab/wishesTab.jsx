@@ -25,13 +25,13 @@ const WishesTab = () => {
         style={{
           backgroundImage: `url("${giftHuntInfoBase3}")`,
           width: "60%",
-          height: "20vw",
+          height: "22vw",
           backgroundSize: "100% 100%",
         }}
-        className="flex items-center justify-center m-auto f-tangosansitalic font-semibold pb-3 text-[#b70e0d] text-[2.2vw] leading-[1.1] -mt-[12vw] relative z-10"
+        className="flex items-center justify-center m-auto f-tangosansitalic font-semibold pb-3 text-[#b70e0d] text-[2.3vw] leading-[1.1] -mt-[12vw] relative z-10 pt-1"
       >
-        Beans bags are for your live room viewers. <br />
-        Follow the Talent . Up to 3 claims per day
+        Beans bags are for your live room <br />
+        viewers. Follow the Talent.
       </div>
     </div>
   );

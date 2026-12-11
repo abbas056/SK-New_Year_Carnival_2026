@@ -1,136 +1,127 @@
-import React, { useState } from "react";
-import giftHuntRewards from "../../../js/giftHuntRewards.json";
-import grandHuntRewards from "../../../js/grandHuntRewards.json";
+import React from "react";
 import { rewardImageError, rewardImages } from "../../../js/helpers";
 import {
   hiddenGiftRewardsBase,
   hiddenGiftRewardsTitle,
-  grandHuntRewardsTitle,
-  giftHuntButtonsBase,
-  giftHuntBtnSelected,
-  giftHuntBtnUnselected,
-  giftHuntInnerBoxBig,
-  giftHuntBeansBase,
+  howToPlayBox,
+  wishdistanceBase,
+  giftHuntPlus,
+  giftHuntInfoBase3,
   beanBag,
+  rewardPodium,
 } from "../../../utils/images";
 
-const POOLS = {
-  gift: giftHuntRewards,
-  grand: grandHuntRewards,
+const BEAN_LABEL = "500/1000/3000 Beans";
+
+const BELL_REWARD = {
+  image: "Christmas Bell Room skin",
+  name: "Christmas Bell Room skin (New)",
+  pill: "3 Days",
 };
 
 const rewardSrc = (name) => (name === "Beans" ? beanBag : rewardImages(name));
 
-const beanLabel = (pill) =>
-  String(pill || "")
-    .replace(/^Beans\s*/i, "")
-    .trim() + " Beans";
+const rewardDetail = (reward) => {
+  const days = String(reward?.pill || "").trim();
+  if (!days) return "";
+  return /^x\s*/i.test(days) ? days : `x ${days.replace(/^x\s*/i, "")}`;
+};
 
-const RewardCard = ({ reward }) => {
-  const isBeans = reward.image === "Beans";
-  const title = isBeans ? beanLabel(reward.pill) : reward.name;
-  const detail = isBeans ? "" : reward.pill;
-
-  return (
-    <div
-      className="flex flex-col items-center justify-end pb-[1vw] -mt-2"
-      style={{
-        backgroundImage: `url("${giftHuntInnerBoxBig}")`,
-        backgroundSize: "100% 100%",
-        width: "17vw",
-        height: "18vw",
-      }}
-    >
+const RewardRow = ({ icon, title, detail, subtitle, className = "w-full" }) => (
+  <div
+    className={`relative my-0 flex items-center gap-[1vw] px-[3vw] ${className}`}
+    style={{
+      backgroundImage: `url("${howToPlayBox}")`,
+      backgroundSize: "100% 100%",
+      height: "22vw",
+    }}
+  >
+    <div className="relative flex h-[20vw] w-[40%] shrink-0 items-end justify-center">
       <img
-        className="h-auto w-[6vw] object-contain"
-        src={rewardSrc(reward.image)}
-        alt={title}
+        className="absolute bottom-0 h-auto w-full object-contain"
+        src={rewardPodium}
+        alt=""
+      />
+      <img
+        className="relative z-[1] mb-[5vw] h-auto w-[13vw] object-contain"
+        src={icon}
+        alt=""
         onError={rewardImageError}
       />
+    </div>
+    <div className="flex w-[60%] flex-1 flex-col items-center justify-center">
       <div
-        className="flex items-center justify-center px-[2vw] text-center text-[1.4vw] leading-[1] text-[#fdeac6] f-sourceSerifPro pt-[1.5vw] pb-[1.5vw]"
+        className="flex items-center justify-center px-[4vw] text-center text-[2.6vw] font-bold leading-[1.05] text-[#b8110e] f-sourceSerifPro"
         style={{
-          backgroundImage: `url("${giftHuntBeansBase}")`,
+          backgroundImage: `url("${wishdistanceBase}")`,
           backgroundSize: "100% 100%",
-          width: "95%",
-          height: "9vw",
+          width: "100%",
+          height: "12vw",
         }}
       >
         {title}
-        {detail && <> x{detail}</>}
       </div>
+      <span className="-mt-2 h-[3vw] text-[2.3vw] text-[#b8110e] f-tangosansitalic">
+        {detail || subtitle || ""}
+      </span>
     </div>
-  );
-};
+  </div>
+);
 
-const HiddenGiftRewards = ({ pool = "gift" }) => {
-  const [activeTab, setActiveTab] = useState("hidden-gift");
-  const data = POOLS[pool] || giftHuntRewards;
-  const title =
-    pool === "grand" ? grandHuntRewardsTitle : hiddenGiftRewardsTitle;
-  const hidden = (
-    data.sections.find((section) => section.id === "hidden")?.rewards || []
-  ).filter((reward) => reward.image === "Beans");
-  const ordinary =
-    data.sections.find((section) => section.id === "ordinary")?.rewards || [];
-  const rewards = activeTab === "hidden-gift" ? hidden : ordinary;
+const HiddenGiftRewards = () => (
+  <div
+    className="relative z-10 m-auto flex flex-col items-center pt-[20vw] pb-[15vw] mt-5"
+    style={{
+      backgroundImage: `url("${hiddenGiftRewardsBase}")`,
+      backgroundSize: "100% 100%",
+      width: "100%",
+      height: "85vw",
+    }}
+  >
+    <img
+      className="absolute -top-[5vw] left-0 right-0 m-auto h-auto w-[80%]"
+      src={hiddenGiftRewardsTitle}
+      alt="Hidden Gift Rewards"
+    />
 
-  return (
+    <p className="text-center text-[2.8vw] text-white f-tangosansitalic">
+      Find the hidden gift to receive:
+    </p>
+
+    <RewardRow
+      className="m-auto w-[73%]"
+      icon={beanBag}
+      title={BEAN_LABEL}
+      subtitle="One random Beans reward"
+    />
+
+    <img
+      src={giftHuntPlus}
+      alt="PLUS"
+      className="absolute top-1/2 left-0 right-0 m-auto h-auto w-[16vw] z-10"
+    />
+
+    <RewardRow
+      className="m-auto w-[73%]"
+      icon={rewardSrc(BELL_REWARD.image)}
+      title={BELL_REWARD.name}
+      detail={rewardDetail(BELL_REWARD)}
+    />
+
     <div
-      className="relative z-10 m-auto flex flex-col items-center justify-start pt-[16vw]"
+      className="absolute -bottom-2 left-0 right-0 m-auto flex w-[60%] items-center justify-center pb-[2vw]"
       style={{
-        backgroundImage: `url("${hiddenGiftRewardsBase}")`,
+        backgroundImage: `url("${giftHuntInfoBase3}")`,
         backgroundSize: "100% 100%",
-        width: "100%",
-        height: "60vw",
+        height: "20vw",
       }}
     >
-      <img
-        className="absolute -top-[3vw] m-auto h-auto w-[70%]"
-        src={title}
-        alt={pool === "grand" ? "Grand Hunt Rewards" : "Hidden Gift Rewards"}
-      />
-      <div
-        className="flex items-center justify-center pb-[3vw] pt-[1vw] text-[2.5vw] leading-[1] text-[#b8110e] f-sourceSerifPro"
-        style={{
-          backgroundImage: `url("${giftHuntButtonsBase}")`,
-          backgroundSize: "100% 100%",
-          width: "60%",
-          height: "15vw",
-        }}
-      >
-        <button
-          type="button"
-          style={{
-            backgroundImage: `url("${activeTab === "hidden-gift" ? giftHuntBtnSelected : giftHuntBtnUnselected}")`,
-            backgroundSize: "100% 100%",
-            width: "22vw",
-            height: "7vw",
-          }}
-          onClick={() => setActiveTab("hidden-gift")}
-        >
-          Hidden Gift
-        </button>
-        <button
-          type="button"
-          style={{
-            backgroundImage: `url("${activeTab === "other-tiles" ? giftHuntBtnSelected : giftHuntBtnUnselected}")`,
-            backgroundSize: "100% 100%",
-            width: "22vw",
-            height: "7vw",
-          }}
-          onClick={() => setActiveTab("other-tiles")}
-        >
-          Other Tiles
-        </button>
-      </div>
-      <div className="flex w-[76%] flex-nowrap items-start justify-center gap-[0vw]">
-        {rewards.map((reward) => (
-          <RewardCard key={reward.id} reward={reward} />
-        ))}
-      </div>
+      <span className="text-center text-[2.4vw] leading-[1] text-[#b8110e] f-tangosansitalic">
+        Rewards are sent immediately.
+        <br />A new map opens automatically.
+      </span>
     </div>
-  );
-};
+  </div>
+);
 
 export default HiddenGiftRewards;

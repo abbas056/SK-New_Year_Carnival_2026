@@ -18,11 +18,13 @@ import progressBarBase from "../assets/sleigh_tab/progress bar Base.png";
 import progressBarEmpty from "../assets/sleigh_tab/progress bar (Empty).png";
 import progressBarFilled from "../assets/sleigh_tab/progress bar (Filled).png";
 import giftIcon from "../assets/sleigh_tab/Gift Icon.png";
+import distanceIcon from "../assets/sleigh_tab/distance icon.png";
 
 import sleigh1Frame from "../assets/sleigh_tab/Sleign 1 Frame.png";
 import sleigh2Frame from "../assets/sleigh_tab/Sleign 2 Frame.png";
 import sleigh3Frame from "../assets/sleigh_tab/Sleign 3 Frame.png";
 import youTag from "../assets/sleigh_tab/You Tag.png";
+import rankRewardBase from "../assets/sleigh_tab/Rank reward Base.png";
 
 import goSectionBase from "../assets/sleigh_tab/GO, 1 Coins Section Base.png";
 import goButton from "../assets/sleigh_tab/GO. 1 Coins Buttons.png";
@@ -182,7 +184,7 @@ import wishLock from "../assets/wish_tab/lock.png";
 import pendingNextStreamBase from "../assets/wish_tab/Pending next stream Base.png";
 import innerBox from "../assets/wish_tab/Inner Box.png";
 import wishesCountBg from "../assets/wish_tab/Wish Base.png";
-
+import rewardPodium from "../assets/gift_hunt_tab/Reward Podium.png";
 import beanBag from "../assets/beanbag.png";
 
 /* ── Rankings tab ── */
@@ -236,16 +238,16 @@ import titleNotEnoughChristmasCookies from "../assets/popup_assets/Not Enough Ch
 import titleNotEnoughJalebi from "../assets/popup_assets/Not Enough Jalebi Title.png";
 import titleExplorationComplete from "../assets/popup_assets/Exploration Complete Title.png";
 import titleTalentRankRewards from "../assets/gift_hunt_tab/Talent Rewards Title.png";
-/* ── Game animations ── */
+import titleTalentRankLeaderboard from "../assets/ranking_tab/Talent Leaderboard Title.png";
 
-/* 1. Sleigh */
-import sleighAnimBg from "../assets/game-animations/tab1-sleigh/background.svga";
-import sleigh1Idle from "../assets/game-animations/tab1-sleigh/Sleigh 1 Idle.svga";
-import sleigh1Moving from "../assets/game-animations/tab1-sleigh/Sleigh 1 moving.svga";
-import sleigh2Idle from "../assets/game-animations/tab1-sleigh/Sleigh 2 idle.svga";
-import sleigh2Moving from "../assets/game-animations/tab1-sleigh/Sleigh 2 moving.svga";
-import sleigh3Idle from "../assets/game-animations/tab1-sleigh/Sleigh 3 idle.svga";
-import sleigh3Moving from "../assets/game-animations/tab1-sleigh/Sleigh 3 moving.svga";
+// Sleigh Animations V2
+import sleighAnimBg from "../assets/game-animations/sleigh-tab/background.svga";
+import normalIdle from "../assets/game-animations/sleigh-tab/Sleigh Normal Idle.svga";
+import normalMoving from "../assets/game-animations/sleigh-tab/Sleigh Normal Moving.svga";
+import snowmanIdle from "../assets/game-animations/sleigh-tab/Sleigh Snowman Idle.svga";
+import snowmanMoving from "../assets/game-animations/sleigh-tab/Sleigh Snowman Moving.svga";
+import decorationIdle from "../assets/game-animations/sleigh-tab/Sleigh Decoration Idle.svga";
+import decorationMoving from "../assets/game-animations/sleigh-tab/Sleigh Decoration Moving.svga";
 
 /* 2. Gift Hunt */
 import normalHuntFlipCard from "../assets/game-animations/tab2-normal-hunt/flip-card.gif";
@@ -288,6 +290,7 @@ export {
   beanIcon,
   gemsIcon,
   innerBoxMedium,
+  distanceIcon,
   rewardCaptionBase,
   rewardHeadingBase,
   titleNotEnoughChristmasCookies,
@@ -298,7 +301,9 @@ export {
   talentRankRewardsBase,
   titleoops,
   titleNotEnoughWishChances,
+  titleTalentRankLeaderboard,
   tableBase,
+  rankRewardBase,
   rewardCloudsBase,
   goldenBaseSteric,
   checkinBottomBoxBase,
@@ -345,6 +350,7 @@ export {
   luxuryIcon,
   luxuryTitle,
   distanceBase,
+  rewardPodium,
   equippedBase,
   unlocksBase,
   tickIcon,
@@ -480,14 +486,6 @@ export {
   titleWishGranted,
   titleGuide,
   titleDailyCheckin,
-  /* Game animations */
-  sleighAnimBg,
-  sleigh1Idle,
-  sleigh1Moving,
-  sleigh2Idle,
-  sleigh2Moving,
-  sleigh3Idle,
-  sleigh3Moving,
   normalHuntFlipCard,
   normalHuntFlipGift,
   grandHuntFlipCard,
@@ -499,4 +497,11 @@ export {
   positionNumber,
   todaysNearbyRanksTag,
   behindPositionBase,
+  sleighAnimBg,
+  normalIdle,
+  normalMoving,
+  snowmanIdle,
+  snowmanMoving,
+  decorationIdle,
+  decorationMoving,
 };

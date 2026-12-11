@@ -157,7 +157,6 @@ const SleighLeaderboard = () => {
                 dailyBeansPot={dailyBeansPot}
                 level={sleightRankingsData?.list[myRankIndex]?.userLevel}
                 levelUrl={userLevelUrl}
-                estLabel={estLabel}
               />
             )}
           </>
@@ -177,7 +176,11 @@ const SleighLeaderboard = () => {
         </button>
       )}
       <div
-        className="flex items-center justify-center f-tangosansitalic text-[2.5vw] font-normal leading-none text-[#b70e0d] pt-3 absolute bottom-[32vw] left-0 right-0 m-auto"
+        className={`flex items-center justify-center f-tangosansitalic text-[2.5vw] font-normal leading-none text-[#b70e0d] pt-3 absolute left-0 right-0 m-auto ${
+          (sleightRankingsData?.count ?? 0) > 5
+            ? "bottom-[32vw]"
+            : "bottom-[37vw]"
+        }`}
         style={{
           backgroundImage: `url("${infoTextBase}")`,
           backgroundSize: "100% 100%",

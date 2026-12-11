@@ -84,7 +84,7 @@ const GameButtons = ({
           <button
             type="button"
             onClick={() => setRewardOpen(true)}
-            className="flex items-center justify-center pt-1 px-1"
+            className="flex items-center justify-center px-1 pt-1"
             style={{
               backgroundImage: `url("${giftHuntRewardBase}")`,
               backgroundSize: "100% 100%",
@@ -93,7 +93,7 @@ const GameButtons = ({
             }}
           >
             <img
-              className="w-[6vw] h-auto"
+              className="h-auto w-[6vw]"
               src={giftHuntRewardIcon}
               alt="Gift Hunt Reward"
             />
@@ -102,7 +102,7 @@ const GameButtons = ({
           <button
             type="button"
             onClick={() => setRecordsOpen(true)}
-            className="flex items-center justify-center pt-1 px-1"
+            className="flex items-center justify-center px-1 pt-1"
             style={{
               backgroundImage: `url("${giftHuntRewardBase}")`,
               backgroundSize: "100% 100%",
@@ -111,7 +111,7 @@ const GameButtons = ({
             }}
           >
             <img
-              className="w-[6vw] h-auto"
+              className="h-auto w-[6vw]"
               src={giftHuntRecordIcon}
               alt="Gift Hunt Record"
             />

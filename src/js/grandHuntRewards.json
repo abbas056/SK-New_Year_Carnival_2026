@@ -38,7 +38,7 @@
       "id": "hidden",
       "title": "Hidden Gift Rewards",
       "pill": "Jalebi required: 1 per tile",
-      "caption": "Find the Hidden gift to receive one random Beans reward PLUS the completion reward.",
+      "caption": "Find the Hidden gift to receive one random Beans reward PLUS Snowy Sleigh Room skin (New) x7 days.",
       "rewards": [
         {
           "id": "grand-beans-5000",
@@ -57,12 +57,6 @@
           "image": "Beans",
           "name": "",
           "pill": "Beans 30,000"
-        },
-        {
-          "id": "grand-sleigh-room",
-          "image": "Snowy Sleigh Room skin",
-          "name": "Snowy Sleigh Room skin (New)",
-          "pill": ""
         }
       ]
     }

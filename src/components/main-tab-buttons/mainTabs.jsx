@@ -1,4 +1,6 @@
+import { useContext } from "react";
 import { useTab } from "../../tabContext";
+import { ApiContext } from "../api/services";
 import {
   giftHuntTab,
   rankingTab,
@@ -15,11 +17,18 @@ const TABS = [
 
 function MainTabs() {
   const { tab, setTab } = useTab();
+  const { disable } = useContext(ApiContext);
 
   return (
     <div className={`flex w-full items-end justify-evenly relative`}>
       {TABS.map((item) => (
-        <button key={item.id} type="button" onClick={() => setTab(item.id)}>
+        <button
+          key={item.id}
+          type="button"
+          disabled={disable}
+          className={disable ? "pointer-events-none" : ""}
+          onClick={() => setTab(item.id)}
+        >
           <img
             className={`h-auto w-[22vw] transition-all duration-500 ease-in-out ${tab === item.id ? "grayscale-0" : "grayscale"}`}
             src={item.src}

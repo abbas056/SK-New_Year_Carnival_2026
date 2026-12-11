@@ -275,6 +275,21 @@ body {
   bottom: 0;
   background-color: rgba(0, 0, 0, 0.8);
   z-index: 100;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Centers popup on tall screens; still scrolls on short screens */
+.overlay-center {
+  display: flex;
+  min-height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 10vw 0;
+  box-sizing: border-box;
 }
 
 .btn-active {

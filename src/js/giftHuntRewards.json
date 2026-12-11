@@ -40,7 +40,7 @@
       "id": "hidden",
       "title": "Hidden Gift Rewards",
       "pill": "Christmas Cookie required: 1 per tile",
-      "caption": "Find the Hidden gift to receive one random Beans reward PLUS the completion reward.",
+      "caption": "Find the Hidden gift to receive one random Beans reward PLUS Christmas Bell Room skin (New) x3 days.",
       "rewards": [
         {
           "id": "gift-beans-500",
@@ -59,12 +59,6 @@
           "image": "Beans",
           "name": "",
           "pill": "Beans 3,000"
-        },
-        {
-          "id": "gift-bell-room",
-          "image": "Christmas Bell Room skin",
-          "name": "Christmas Bell Room skin (New)",
-          "pill": "3 days"
         }
       ]
     }

@@ -99,16 +99,16 @@ const WishGame = () => {
           backgroundImage: `url(${checkinBottomBoxBase})`,
           backgroundSize: "100% 100%",
         }}
-        className="w-[30%] h-[20vw] pt-1 pb-1 gap-1 flex flex-col items-center justify-center text-[1.6vw] leading-[1] f-tangosansitalic text-[#b7100d]"
+        className="w-[30%] h-[20vw] pt-1 px-1 pb-1 gap-1 flex flex-col items-center justify-center text-[1.5vw] leading-[1] f-tangosansitalic text-[#b7100d]"
         key={`${reward?.desc}-${index}`}
       >
         <img
           src={rewardImages(reward?.desc === "Gems" ? "gems" : reward?.desc)}
           alt=""
-          className="inline w-[10vw] h-auto"
+          className="inline w-[9vw] h-auto"
           onError={rewardImageError}
         />
-        <span className="text-center flex items-center justify-center w-full px-2">
+        <span className="text-center flex items-center justify-center w-full px-1">
           {formatRewardLabel(reward)}
         </span>
       </div>
@@ -178,6 +178,7 @@ const WishGame = () => {
   };
 
   const playWish = () => {
+    if (disable || chances < 1) return;
     const ended = endedPopupType("wish");
     if (ended) {
       setEventPopup(ended);
@@ -209,7 +210,6 @@ const WishGame = () => {
         () => {
           setShakeReady(false);
           setShaking(false);
-          setDisable(false);
           done();
         },
         Math.max(0, SHAKE_MS - (Date.now() - started)),
@@ -270,21 +270,24 @@ const WishGame = () => {
         setInput={setInput}
         disable={disable || chances < 1}
         playWish={playWish}
+        chances={chances}
       />
       {eventPopup && (
         <GeneralEventPopups type={eventPopup} closePopup={closeEventPopup} />
       )}
       {alert && popup && (
-        <div className="overlay flex items-center justify-center">
-          <GamePopup
-            className="w-[100%]"
-            popupHead={popup.popupHead}
-            headText={popup.headText}
-            popupBody={popup.popupBody}
-            popupBodyClassName="text-white text-[3vw] f-tangosans"
-            titleSmall={false}
-            closePopup={closePopup}
-          />
+        <div className="overlay z-50">
+          <div className="overlay-center">
+            <GamePopup
+              className="w-[100%]"
+              popupHead={popup.popupHead}
+              headText={popup.headText}
+              popupBody={popup.popupBody}
+              popupBodyClassName="text-white text-[3vw] f-tangosans"
+              titleSmall={false}
+              closePopup={closePopup}
+            />
+          </div>
         </div>
       )}
     </>

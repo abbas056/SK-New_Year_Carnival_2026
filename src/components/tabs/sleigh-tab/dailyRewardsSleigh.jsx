@@ -1,14 +1,17 @@
 import React, { useContext, useState } from "react";
 import {
   rankRewardsBase,
+  rankRewardBase,
   dailyRewardsTitle,
   dailyPotIcon,
   rankInnerBox,
   wishesCountBg,
   beanBag,
+  beanIcon,
 } from "../../../utils/images";
 import { ApiContext } from "../../api/services";
 import {
+  CurvedText,
   formatDaysLabel,
   getDailyPot,
   rewardImageError,
@@ -29,7 +32,7 @@ const REWARDS = [
 const formatBeans = (value) =>
   Math.floor(Number(value) || 0).toLocaleString("en-US");
 
-const RewardCard = ({ icon, label, rankdetails, detail, onError }) => (
+const RewardCard = ({ icon, label, detail, onError }) => (
   <div
     className="flex items-center justify-center px-[2vw]"
     style={{
@@ -41,25 +44,22 @@ const RewardCard = ({ icon, label, rankdetails, detail, onError }) => (
   >
     <img src={icon} alt="" className="h-auto w-[11vw]" onError={onError} />
     <div className="flex flex-col items-center justify-center leading-[0.5]">
-      {rankdetails && (
-        <span className="text-center text-[2vw] text-[#b70e0d] f-tangosansbold">
-          {rankdetails}
-        </span>
-      )}
       <div
-        className="flex items-center justify-center px-2 text-center text-[2vw] leading-[1] text-[#f7e2bf] f-sourceSerifPro"
+        className="flex items-center justify-center px-2 text-center text-[1.8vw] leading-[1] text-[#f7e2bf] f-sourceSerifPro"
         style={{
           backgroundImage: `url("${wishesCountBg}")`,
           backgroundSize: "100% 100%",
-          width: "20vw",
-          height: "11vw",
+          width: "22vw",
+          height: "12vw",
         }}
       >
         {label}
       </div>
-      <span className="text-center text-[2vw] text-[#b70e0d] f-tangosansbold">
-        {detail}
-      </span>
+      {detail ? (
+        <span className="text-center text-[2vw] text-[#b70e0d] f-tangosansbold">
+          {detail}
+        </span>
+      ) : null}
     </div>
   </div>
 );
@@ -71,6 +71,7 @@ const DailyRewardsSleigh = () => {
   const reward = REWARDS.find((item) => item.rank === selectedRank);
   const rankNumber =
     REWARDS.findIndex((item) => item.rank === selectedRank) + 1;
+  const rankLabel = `Rank ${rankNumber} reward`;
 
   return (
     <div
@@ -88,14 +89,15 @@ const DailyRewardsSleigh = () => {
         className="absolute -top-3 m-auto h-auto w-[60%]"
       />
       <img
-        src={dailyPotIcon}
+        src={beanBag}
         alt=""
         className="absolute left-[20vw] top-[17vw] h-auto w-[13vw] object-contain"
       />
       <div className="absolute right-[21vw] top-[22vw] flex flex-col items-center justify-center leading-[1] text-[#b70e0d] f-sourceSerifPro">
         <span className="text-[3.5vw]">Current Daily Beans Pot</span>
-        <span className="text-[4.5vw]">
-          {formatBeans(dailyBeansPot)} <span className="text-[3vw]">Beans</span>
+        <span className="text-[4vw] flex items-center justify-center gap-[0.5vw]">
+          {formatBeans(dailyBeansPot)}{" "}
+          <img src={beanIcon} alt="" className="w-[6vw] h-auto" />
         </span>
       </div>
       <RankButtons
@@ -103,19 +105,36 @@ const DailyRewardsSleigh = () => {
         handleSelectRank={setSelectedRank}
       />
       {reward ? (
-        <div className="absolute bottom-[2vw] left-0 right-0 top-[35vw] m-auto flex h-[32vw] w-[74%] items-center justify-center gap-[1vw]">
-          <RewardCard
-            icon={beanBag}
-            label={`${reward.share}% of Beans Pot`}
-            rankdetails={`RANK ${rankNumber} REWARD`}
-          />
-          <RewardCard
-            icon={rewardImages(FRAME)}
-            label={FRAME}
-            detail={formatDaysLabel(reward.days)}
-            onError={rewardImageError}
-          />
-        </div>
+        <>
+          <div className="absolute bottom-[6vw] left-0 right-0 top-[42vw] m-auto flex h-[28vw] w-[74%] items-center justify-center gap-[1vw]">
+            <div
+              className="absolute -top-[3vw] left-1/2 right-1/2 -translate-x-1/2 z-10 flex h-[10vw] w-[40%] items-center justify-center pb-[1vw]"
+              style={{
+                backgroundImage: `url("${rankRewardBase}")`,
+                backgroundSize: "100% 100%",
+              }}
+            >
+              <CurvedText
+                id={`curve-rank-reward-${rankNumber}`}
+                text={rankLabel}
+                color="#fae6c2"
+                fontSize="28"
+                curve={18}
+                className="h-auto w-[90%]"
+              />
+            </div>
+            <RewardCard
+              icon={beanBag}
+              label={`${reward.share}% of Beans Pot`}
+            />
+            <RewardCard
+              icon={rewardImages(FRAME)}
+              label={FRAME}
+              detail={formatDaysLabel(reward.days)}
+              onError={rewardImageError}
+            />
+          </div>
+        </>
       ) : null}
     </div>
   );

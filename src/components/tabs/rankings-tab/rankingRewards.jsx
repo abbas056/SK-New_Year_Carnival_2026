@@ -9,6 +9,7 @@ import {
   beanBag,
   titleTalentRankRewards,
   talentRankRewardsBase,
+  beanIcon,
 } from "../../../utils/images";
 import {
   talentRankItems,
@@ -31,7 +32,7 @@ const RankingRewards = ({ board = "user", overallPot = 0 }) => {
   const rankReward = rewards.find((reward) => reward.rank === selectedRank);
   const currencyIcon = isTalent ? gemsIcon : beanBag;
   const currencyText = isTalent
-    ? `${Number(rankReward?.gems || 0).toLocaleString("en-US")} Gems`
+    ? `${Number(rankReward?.gems || 0).toLocaleString("en-US")}`
     : `${rankReward?.share}% of Beans Pot`;
 
   return (
@@ -56,11 +57,11 @@ const RankingRewards = ({ board = "user", overallPot = 0 }) => {
             alt=""
             className="absolute top-[17vw] left-[19vw] w-[15vw] h-auto object-contain"
           />
-          <div className="flex flex-col items-center justify-center absolute top-[24vw] right-[21vw] text-[#b70e0d] f-sourceSerifPro leading-[1]">
+          <div className="flex flex-col items-center justify-center absolute top-[24vw] right-[19vw] text-[#b70e0d] f-sourceSerifPro leading-[1]">
             <span className="text-[3.5vw]">Current Overall Beans Pot</span>
-            <span className="text-[5vw]">
+            <span className="text-[4vw] flex items-center justify-center gap-[0.5vw]">
               {Number(overallPot || 0).toLocaleString("en-US")}{" "}
-              <span className="text-[3vw]">Beans</span>
+              <img src={beanIcon} alt="" className="w-[6vw] h-auto" />
             </span>
           </div>
         </>
@@ -83,10 +84,10 @@ const RankingRewards = ({ board = "user", overallPot = 0 }) => {
               height: "16vw",
             }}
           >
-            <img src={currencyIcon} alt="" className="w-[10vw] h-auto" />
             <span className="text-[4vw] f-sourceSerifPro text-[#b70e0d]">
               {currencyText}
             </span>
+            <img src={currencyIcon} alt="" className="w-[10vw] h-auto" />
           </div>
           <div className="flex items-center justify-center">
             {items.map((name) => (
@@ -111,10 +112,10 @@ const RankingRewards = ({ board = "user", overallPot = 0 }) => {
                     style={{
                       backgroundImage: `url("${wishesCountBg}")`,
                       backgroundSize: "100% 100%",
-                      width: "20vw",
-                      height: "10vw",
+                      width: "22vw",
+                      height: "11vw",
                     }}
-                    className="px-2 text-[1.8vw] f-sourceSerifPro text-center text-[#f7e2bf] leading-[1] flex items-center justify-center"
+                    className="px-2 text-[1.7vw] f-sourceSerifPro text-center text-[#f7e2bf] leading-[1] flex items-center justify-center"
                   >
                     {name}
                   </div>

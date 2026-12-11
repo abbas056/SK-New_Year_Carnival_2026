@@ -56,8 +56,8 @@ function EventProvider({ children }) {
       });
     } catch (_error) {
       setUser({
-        uid: 596492375,
-        token: "A1B16B673BA02F4BACB01584CBED03A50B",
+        uid: 596492372,
+        token: "A124207BBA788444ECB80D7E115EEECD66",
       });
 
       console.error("Can't get userInfo by window.phone.getUserInfo");

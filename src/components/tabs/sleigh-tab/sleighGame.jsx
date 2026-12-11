@@ -38,12 +38,12 @@ const SleighGame = () => {
   const [error, setError] = useState("");
   const [moving, setMoving] = useState(false);
   const timerRef = useRef(null);
-  const gamePoints = userInfo?.coinAvailable;
+  const gamePoints = Number(userInfo?.coinAvailable) || 0;
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
-  const showPopup = (popupHead, popupBody, titleSmall = false) => {
-    setPopup({ popupHead, popupBody, titleSmall });
+  const showPopup = (popupHead, popupBody, headText) => {
+    setPopup({ popupHead, popupBody, headText });
     setAlert(true);
     overFlowHidden();
   };
@@ -58,16 +58,16 @@ const SleighGame = () => {
           backgroundImage: `url(${checkinBottomBoxBase})`,
           backgroundSize: "100% 100%",
         }}
-        className="w-[30%] h-[20vw] pt-1 pb-1 gap-1 flex flex-col items-center justify-center text-[1.6vw] leading-[1] f-tangosansitalic text-[#b7100d]"
+        className="w-[30%] h-[20vw] pt-1 pb-1 gap-1 flex flex-col items-center justify-center text-[1.5vw] leading-[1] f-tangosansitalic text-[#b7100d]"
         key={`${reward?.desc}-${index}`}
       >
         <img
           src={rewardImages(reward?.desc)}
           alt=""
-          className="inline w-[10vw] h-auto"
+          className="inline w-[9vw] h-auto"
           onError={rewardImageError}
         />
-        <span className="text-center flex items-center justify-center w-full px-2">
+        <span className="text-center flex items-center justify-center w-full px-1">
           {formatRewardLabel(reward)}
         </span>
       </div>
@@ -130,10 +130,36 @@ const SleighGame = () => {
   };
 
   const playSleighGame = () => {
+    if (disable || gamePoints < 1) return;
     const ended = endedPopupType("sleigh");
     if (ended) {
       setEventPopup(ended);
       overFlowHidden();
+      return;
+    }
+    const raw = String(input ?? "").trim();
+    const count = Number(raw);
+    if (!/^\d+$/.test(raw) || count < 1 || count > 999) {
+      showPopup(
+        null,
+        "Please enter a whole number between 1 and 999 to start Sleigh Racing.",
+        "Invalid Move Count",
+      );
+      return;
+    }
+    if (count > gamePoints) {
+      showPopup(
+        titleNotEnoughFestivalCoins,
+        <span>
+          Oops! You don’t have enough Festival Coins{" "}
+          <img
+            src={festivalCoinsIcon}
+            alt=""
+            className="mx-[1vw] inline h-[4vw] w-auto align-middle"
+          />
+          to play. Send more event gifts to earn Festival Coins and try again
+        </span>,
+      );
       return;
     }
     setDisable(true);
@@ -144,20 +170,20 @@ const SleighGame = () => {
       timerRef.current = setTimeout(
         () => {
           setMoving(false);
-          setDisable(false);
           done();
         },
         Math.max(0, MOVE_MS - (Date.now() - started)),
       );
     };
     callApi(
-      `${baserUrl}api/activity/v2/newYearCarnival/sleigh/play?playCount=${input}`,
+      `${baserUrl}api/activity/v2/newYearCarnival/sleigh/play?playCount=${count}`,
       userId,
       userToken,
     )
       .then((response) => {
         finish(() => {
           if (response.msg === "success") {
+            refreshApi();
             showSuccessPopup(response?.data);
             return;
           }
@@ -221,15 +247,18 @@ const SleighGame = () => {
         <GeneralEventPopups type={eventPopup} closePopup={closeEventPopup} />
       )}
       {alert && popup && (
-        <div className="overlay flex items-center justify-center z-50">
-          <GamePopup
-            className="w-[100%]"
-            popupHead={popup.popupHead}
-            popupBody={popup.popupBody}
-            popupBodyClassName="text-white text-[4vw] f-tangosans"
-            titleSmall={false}
-            closePopup={closePopup}
-          />
+        <div className="overlay z-50">
+          <div className="overlay-center">
+            <GamePopup
+              className="w-[100%]"
+              popupHead={popup.popupHead}
+              headText={popup.headText}
+              popupBody={popup.popupBody}
+              popupBodyClassName="text-white text-[4vw] f-tangosans"
+              titleSmall={false}
+              closePopup={closePopup}
+            />
+          </div>
         </div>
       )}
     </div>

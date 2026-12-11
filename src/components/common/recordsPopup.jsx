@@ -9,6 +9,7 @@ import axios from "axios";
 import { ApiContext } from "../api/services";
 import { baserUrl } from "../../baserUrl";
 import {
+  formatRewardLabel,
   overFlowAuto,
   overFlowHidden,
   rewardImageError,
@@ -29,7 +30,7 @@ const EVENT_DESC = "20261216_newYearCarnival";
 const RECORD_TYPES = {
   2: {
     title: "Sleigh Racing Records",
-    columns: "1.05fr 0.85fr 1.1fr 1.75fr",
+    columns: "1fr 0.55fr 0.7fr 2.25fr",
     headers: [
       { key: "time", label: "Time (GMT)" },
       { key: "count", label: "Move Times" },
@@ -39,7 +40,7 @@ const RECORD_TYPES = {
   },
   3: {
     title: "Gift Hunt Records",
-    columns: "0.95fr 1.15fr 1.9fr",
+    columns: "0.9fr 0.8fr 2.3fr",
     headers: [
       { key: "time", label: "Time (GMT)" },
       { key: "count", label: "Christmas Cookies Used" },
@@ -48,7 +49,7 @@ const RECORD_TYPES = {
   },
   5: {
     title: "Grand Hunt Records",
-    columns: "0.95fr 1.05fr 1.9fr",
+    columns: "0.9fr 0.7fr 2.4fr",
     headers: [
       { key: "time", label: "Time (GMT)" },
       { key: "count", label: "Jalebi Used" },
@@ -57,7 +58,7 @@ const RECORD_TYPES = {
   },
   4: {
     title: "New Year Wishes Records",
-    columns: "1.05fr 0.85fr 1.15fr 1.05fr",
+    columns: "1fr 0.65fr 1.15fr 1.05fr",
     headers: [
       { key: "time", label: "Time (GMT)" },
       { key: "count", label: "Chances Used" },
@@ -106,7 +107,7 @@ const RewardCard = ({ reward }) => (
       backgroundImage: `url(${checkinBottomBoxBase})`,
       backgroundSize: "100% 100%",
     }}
-    className="flex aspect-square w-[12vw] h-[13vw] flex-col items-center justify-center gap-[0.2vw] overflow-hidden px-[1vw] py-[1vw] text-center text-[1.2vw] leading-[1.05] text-[#b7100d] f-tangosansitalic"
+    className="flex h-[19vw] w-[18vw] flex-col items-center justify-center gap-[0.4vw] px-[1.2vw] pb-[1.4vw] pt-[1.5vw] text-center text-[1.7vw] leading-[1.15] text-[#b7100d] f-tangosansitalic"
   >
     <img
       src={rewardSrc(reward?.desc)}
@@ -114,20 +115,7 @@ const RewardCard = ({ reward }) => (
       className="h-auto w-[7vw] shrink-0 object-contain"
       onError={rewardImageError}
     />
-    <span
-      className="w-full overflow-hidden"
-      style={{
-        display: "-webkit-box",
-        WebkitLineClamp: 2,
-        WebkitBoxOrient: "vertical",
-      }}
-    >
-      {/^beans$/i.test(String(reward?.desc || "").trim()) || isGems(reward)
-        ? `x${formatCount(reward?.count)} ${reward?.desc}`
-        : `${reward?.desc} x${formatCount(reward?.count)} ${
-            Number(reward?.count) === 1 ? "day" : "days"
-          }`}
-    </span>
+    <span className="w-[99%] break-words">{formatRewardLabel(reward)}</span>
   </div>
 );
 
@@ -259,7 +247,7 @@ const RecordsPopup = ({ type, onClose }) => {
       if (Number.isNaN(formattedDate.getTime())) return "";
       const pad = (part) => String(part).padStart(2, "0");
       return (
-        <div className="flex flex-col items-center justify-center leading-[1.2]">
+        <div className="flex w-full flex-col items-center justify-center px-1 leading-[1.25]">
           <span>
             {pad(formattedDate.getUTCDate())}/
             {pad(formattedDate.getUTCMonth() + 1)}/
@@ -309,7 +297,7 @@ const RecordsPopup = ({ type, onClose }) => {
     const rewards = Array.isArray(row?.rewardDTOList) ? row.rewardDTOList : [];
     if (!rewards.length) return "—";
     return (
-      <div className="grid w-full min-w-0 grid-cols-2 gap-[0.6vw] py-[0.5vw]">
+      <div className="grid w-full min-w-0 grid-cols-2 place-items-center gap-[0.8vw] py-[0.8vw]">
         {rewards.map((reward, index) => (
           <RewardCard
             key={`${reward?.desc || "reward"}-${index}`}
@@ -321,92 +309,102 @@ const RecordsPopup = ({ type, onClose }) => {
   };
 
   return (
-    <div className="overlay z-50 flex items-center justify-center">
-      <div
-        className="relative flex h-[148vw] max-h-[90vh] w-full flex-col items-center"
-        style={{
-          backgroundImage: `url(${gamePopupBg})`,
-          backgroundSize: "100% 100%",
-          paddingTop: "25vw",
-          paddingBottom: "20vw",
-        }}
-      >
-        <img
-          src={titleRecord}
-          alt="Record"
-          className="absolute -top-[10vw] h-auto w-[70%]"
-        />
-        <CrossButton
-          onClick={onClose}
-          buttonclasses="absolute -top-[5vw] right-[3vw] z-10"
-          imgClasses="w-[10vw] h-auto"
-        />
-        <div className="flex w-[62%] shrink-0 items-center justify-between px-[0.6vw] text-[2.6vw] text-white f-sourceSerifPro">
-          <span>{config.title}</span>
-          {!loading && !error ? <span>{recordLabel}</span> : <span />}
-        </div>
-        <div className="mt-[2vw] flex w-[70%] min-h-0 max-h-[90vw] flex-1 flex-col overflow-hidden rounded-[2vw] border border-white bg-[#5c2784] text-white">
-          <div
-            className="grid shrink-0"
-            style={{ gridTemplateColumns: config.columns }}
-          >
-            {config.headers.map((header) => (
-              <div
-                key={header.key}
-                className="flex min-w-0 items-center justify-center border-b border-r border-white px-[1vw] py-[1.4vw] text-center text-[2vw] leading-[1.15] break-words f-sourceSerifPro last:border-r-0"
-              >
-                {header.label}
-              </div>
-            ))}
+    <div className="overlay z-50">
+      <div className="overlay-center">
+        <div
+          className="relative flex h-[148vw] max-h-[90vh] w-full flex-col items-center"
+          style={{
+            backgroundImage: `url(${gamePopupBg})`,
+            backgroundSize: "100% 100%",
+            paddingTop: "25vw",
+            paddingBottom: "20vw",
+          }}
+        >
+          <img
+            src={titleRecord}
+            alt="Record"
+            className="absolute -top-[10vw] h-auto w-[70%]"
+          />
+          <CrossButton
+            onClick={onClose}
+            buttonclasses="absolute -top-[5vw] right-[3vw] z-10"
+            imgClasses="w-[10vw] h-auto"
+          />
+          <div className="flex w-[62%] shrink-0 items-center justify-between px-[0.6vw] text-[2.6vw] text-white f-sourceSerifPro">
+            <span>{config.title}</span>
+            {!loading && !error ? <span>{recordLabel}</span> : <span />}
           </div>
-          <div
-            ref={scrollerRef}
-            onScroll={onScroll}
-            className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto"
-          >
-            {loading ? (
-              <div className="flex h-full min-h-[28vw] items-center justify-center px-[4vw] text-center text-[3vw] f-sourceSerifPro">
-                Loading...
-              </div>
-            ) : error ? (
-              <div className="flex h-full min-h-[28vw] items-center justify-center px-[4vw] text-center text-[2.8vw] f-sourceSerifPro">
-                {error}
-              </div>
-            ) : count === 0 ? (
-              <div className="flex h-full min-h-[36vw] flex-col items-center justify-center px-[6vw] text-center">
-                <img
-                  src={recordIcon}
-                  alt=""
-                  className="mb-[2.4vw] h-auto w-[18vw]"
-                />
-                <p className="text-[3.6vw] f-sourceSerifPro">No records yet</p>
-                <p className="mt-[1.2vw] text-[2.8vw] leading-[1.3] f-sourceSerifPro">
-                  Completed operations will appear here.
-                </p>
-              </div>
-            ) : (
-              list.map((row, index) => (
+          <div className="mt-[2vw] flex w-[70%] min-h-0 max-h-[90vw] flex-1 flex-col overflow-hidden rounded-[2vw] border border-white bg-[#5c2784] text-white">
+            <div
+              className="grid shrink-0"
+              style={{ gridTemplateColumns: config.columns }}
+            >
+              {config.headers.map((header) => (
                 <div
-                  key={`${row?.time || "row"}-${index}`}
-                  className="grid border-b border-white last:border-b-0"
-                  style={{ gridTemplateColumns: config.columns }}
+                  key={header.key}
+                  className="flex min-w-0 items-center justify-center border-b border-r border-white px-2 py-[1.4vw] text-center text-[2vw] leading-[1.15] break-words f-sourceSerifPro last:border-r-0"
                 >
-                  {config.headers.map((header) => (
-                    <div
-                      key={header.key}
-                      className="flex min-w-0 items-center justify-center overflow-hidden border-r border-white px-[0.5vw] py-[1vw] text-center text-[2vw] leading-[1.15] f-tangosans last:border-r-0"
-                    >
-                      {cell(row, header.key)}
-                    </div>
-                  ))}
+                  {header.label}
                 </div>
-              ))
-            )}
-            {loadingMore ? (
-              <p className="py-[2vw] text-center text-[2.4vw] f-sourceSerifPro">
-                Loading...
-              </p>
-            ) : null}
+              ))}
+            </div>
+            <div
+              ref={scrollerRef}
+              onScroll={onScroll}
+              className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto"
+            >
+              {loading ? (
+                <div className="flex h-full min-h-[28vw] items-center justify-center px-[4vw] text-center text-[3vw] f-sourceSerifPro">
+                  Loading...
+                </div>
+              ) : error ? (
+                <div className="flex h-full min-h-[28vw] items-center justify-center px-[4vw] text-center text-[2.8vw] f-sourceSerifPro">
+                  {error}
+                </div>
+              ) : count === 0 ? (
+                <div className="flex h-full min-h-[36vw] flex-col items-center justify-center px-[6vw] text-center">
+                  <img
+                    src={recordIcon}
+                    alt=""
+                    className="mb-[2.4vw] h-auto w-[18vw]"
+                  />
+                  <p className="text-[3.6vw] f-sourceSerifPro">
+                    No records yet
+                  </p>
+                  <p className="mt-[1.2vw] text-[2.8vw] leading-[1.3] f-sourceSerifPro">
+                    Completed operations will appear here.
+                  </p>
+                </div>
+              ) : (
+                list.map((row, index) => (
+                  <div
+                    key={`${row?.time || "row"}-${index}`}
+                    className="grid border-b border-white last:border-b-0"
+                    style={{ gridTemplateColumns: config.columns }}
+                  >
+                    {config.headers.map((header) => (
+                      <div
+                        key={header.key}
+                        className={`flex min-w-0 items-center justify-center border-r border-white px-1 py-[1vw] text-center text-[2vw] leading-[1.15] f-tangosans last:border-r-0 ${
+                          header.key === "rewards"
+                            ? "overflow-visible"
+                            : header.key === "time"
+                              ? "overflow-visible"
+                              : "overflow-hidden"
+                        }`}
+                      >
+                        {cell(row, header.key)}
+                      </div>
+                    ))}
+                  </div>
+                ))
+              )}
+              {loadingMore ? (
+                <p className="py-[2vw] text-center text-[2.4vw] f-sourceSerifPro">
+                  Loading...
+                </p>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>
@@ -418,85 +416,87 @@ const RecordsPopup = ({ type, onClose }) => {
 };
 
 const WishRewardsDetail = ({ wish, onClose }) => (
-  <div className="overlay z-[60] flex items-center justify-center">
-    <div
-      className="relative flex h-[130vw] max-h-[86vh] w-full flex-col items-center"
-      style={{
-        backgroundImage: `url(${gamePopupBg})`,
-        backgroundSize: "100% 100%",
-        paddingTop: "22vw",
-        paddingBottom: "16vw",
-      }}
-    >
-      <img
-        src={titleRecord}
-        alt="Record"
-        className="absolute -top-[8vw] h-auto w-[62%]"
-      />
-      <CrossButton
-        onClick={onClose}
-        buttonclasses="absolute -top-[3vw] right-[4vw] z-10"
-        imgClasses="w-[10vw] h-auto"
-      />
-      <p className="w-[68%] shrink-0 text-center text-[2.5vw] leading-[1.35] text-white f-sourceSerifPro">
-        {formatCount(wish.chances)} {wish.chances === 1 ? "chance" : "chances"}{" "}
-        used · {wish.items.length} account reward{" "}
-        {wish.items.length === 1 ? "type" : "types"}
-      </p>
-      <div className="mt-[2vw] w-[68%] min-h-0 flex-1 overflow-y-auto rounded-[2vw] border border-white bg-[#5c2784] text-white">
-        {wish.gems > 0 ? (
-          <div className="flex items-center gap-[2vw] border-b border-white/40 px-[2vw] py-[1.8vw]">
-            <img
-              src={rewardSrc("gems")}
-              alt=""
-              className="h-[8vw] w-[8vw] shrink-0 object-contain"
-              onError={rewardImageError}
-            />
-            <span className="flex-1 text-left text-[2.4vw] f-sourceSerifPro">
-              Gems
-            </span>
-            <strong className="text-[2.4vw] text-[#ffd98a]">
-              {formatCount(wish.gems)}
-            </strong>
-          </div>
-        ) : null}
-        {wish.items.map((reward, index) => (
-          <div
-            key={`${reward?.desc || "reward"}-${index}`}
-            className="flex items-center gap-[2vw] border-b border-white/40 px-[2vw] py-[1.8vw] last:border-b-0"
-          >
-            <img
-              src={rewardSrc(reward?.desc)}
-              alt=""
-              className="h-[8vw] w-[8vw] shrink-0 object-contain"
-              onError={rewardImageError}
-            />
-            <span className="flex-1 text-left text-[2.3vw] leading-[1.2] f-sourceSerifPro">
-              {reward?.desc}
-            </span>
-            <strong className="shrink-0 text-[2.2vw]">
-              {formatCount(reward?.count)}{" "}
-              {Number(reward?.count) === 1 ? "day" : "days"}
-            </strong>
-          </div>
-        ))}
-      </div>
-      <p className="mt-[1.6vw] w-[68%] shrink-0 text-center text-[2.1vw] leading-[1.3] text-white f-tangosans">
-        Repeated rewards with the same name are combined by total duration.
-      </p>
-      <button
-        type="button"
-        onClick={onClose}
-        className="mt-[1.6vw] flex shrink-0 items-center justify-center border-0 bg-transparent text-[3vw] text-[#fdeac6] f-sourceSerifPro"
+  <div className="overlay z-[60]">
+    <div className="overlay-center">
+      <div
+        className="relative flex h-[130vw] max-h-[86vh] w-full flex-col items-center"
         style={{
-          backgroundImage: `url("${redPillBase}")`,
+          backgroundImage: `url(${gamePopupBg})`,
           backgroundSize: "100% 100%",
-          width: "40%",
-          height: "11vw",
+          paddingTop: "22vw",
+          paddingBottom: "16vw",
         }}
       >
-        Back to records
-      </button>
+        <img
+          src={titleRecord}
+          alt="Record"
+          className="absolute -top-[8vw] h-auto w-[62%]"
+        />
+        <CrossButton
+          onClick={onClose}
+          buttonclasses="absolute -top-[3vw] right-[4vw] z-10"
+          imgClasses="w-[10vw] h-auto"
+        />
+        <p className="w-[68%] shrink-0 text-center text-[2.5vw] leading-[1.35] text-white f-sourceSerifPro">
+          {formatCount(wish.chances)}{" "}
+          {wish.chances === 1 ? "chance" : "chances"} used · {wish.items.length}{" "}
+          account reward {wish.items.length === 1 ? "type" : "types"}
+        </p>
+        <div className="mt-[2vw] w-[68%] min-h-0 flex-1 overflow-y-auto rounded-[2vw] border border-white bg-[#5c2784] text-white">
+          {wish.gems > 0 ? (
+            <div className="flex items-center gap-[2vw] border-b border-white/40 px-[2vw] py-[1.8vw]">
+              <img
+                src={rewardSrc("gems")}
+                alt=""
+                className="h-[8vw] w-[8vw] shrink-0 object-contain"
+                onError={rewardImageError}
+              />
+              <span className="flex-1 text-left text-[2.4vw] f-sourceSerifPro">
+                Gems
+              </span>
+              <strong className="text-[2.4vw] text-[#ffd98a]">
+                {formatCount(wish.gems)}
+              </strong>
+            </div>
+          ) : null}
+          {wish.items.map((reward, index) => (
+            <div
+              key={`${reward?.desc || "reward"}-${index}`}
+              className="flex items-center gap-[2vw] border-b border-white/40 px-[2vw] py-[1.8vw] last:border-b-0"
+            >
+              <img
+                src={rewardSrc(reward?.desc)}
+                alt=""
+                className="h-[8vw] w-[8vw] shrink-0 object-contain"
+                onError={rewardImageError}
+              />
+              <span className="flex-1 text-left text-[2.3vw] leading-[1.2] f-sourceSerifPro">
+                {reward?.desc}
+              </span>
+              <strong className="shrink-0 text-[2.2vw]">
+                {formatCount(reward?.count)}{" "}
+                {Number(reward?.count) === 1 ? "day" : "days"}
+              </strong>
+            </div>
+          ))}
+        </div>
+        <p className="mt-[1.6vw] w-[68%] shrink-0 text-center text-[2.1vw] leading-[1.3] text-white f-tangosans">
+          Repeated rewards with the same name are combined by total duration.
+        </p>
+        <button
+          type="button"
+          onClick={onClose}
+          className="mt-[1.6vw] flex shrink-0 items-center justify-center border-0 bg-transparent text-[3vw] text-[#fdeac6] f-sourceSerifPro"
+          style={{
+            backgroundImage: `url("${redPillBase}")`,
+            backgroundSize: "100% 100%",
+            width: "40%",
+            height: "11vw",
+          }}
+        >
+          Back to records
+        </button>
+      </div>
     </div>
   </div>
 );

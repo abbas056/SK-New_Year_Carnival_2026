@@ -5,6 +5,7 @@ import {
   unknownimg,
   beanIcon,
   gemsIcon,
+  distanceIcon,
 } from "../../../utils/images";
 import { talentRankRewards } from "../../../js/data";
 import {
@@ -17,7 +18,7 @@ import {
 } from "../../../js/helpers";
 import { ApiContext } from "../../api/services";
 import EstAmount from "./estAmount";
-import { GiftSubTabContext, TabContext } from "../../../tabContext";
+import { GiftSubTabContext } from "../../../tabContext";
 
 const RestRankings = ({
   restRankingsData,
@@ -104,32 +105,34 @@ const RestRankings = ({
               )} */}
             </div>
             {tab === "sleigh" ? (
-              <span className="mt-1 text-center text-[2.5vw] font-bold f-sourceSerifPro">
+              <span className="mt-1 inline-flex items-center justify-center gap-[0.3vw] text-center text-[2.5vw] font-bold f-sourceSerifPro">
                 {Number(ranking?.userScore || 0).toLocaleString("en-US")} m
+                <img
+                  src={distanceIcon}
+                  alt=""
+                  className="h-auto w-[3.4vw] object-contain"
+                />
               </span>
             ) : (
-              <div className="flex w-[20vw] items-center justify-start gap-[0.3vw] text-center text-[2vw] font-bold f-sourceSerifPro">
+              <div className="flex w-[18vw] items-center justify-start gap-[0.3vw] text-center text-[1.8vw] font-bold f-sourceSerifPro">
                 {Number(ranking?.userScore || 0).toLocaleString("en-US")}
                 <img
                   src={isUserRankingTab ? beanIcon : gemsIcon}
                   alt=""
-                  className="h-auto w-[3.4vw]"
+                  className="h-auto w-[3.2vw]"
                 />
               </div>
             )}
             {(!hasEstimate || inPot) && (
-              <div className="absolute right-[5vw] top-[7vw] flex flex-col items-start justify-start leading-[1]">
+              <div className="absolute right-[4vw] flex flex-col items-center justify-center leading-[1]">
                 {tab === "sleigh" && (
                   <span className="text-[1.6vw] font-normal f-tangosansitalic">
                     {estLabel}
                   </span>
                 )}
-                <span className="text-[2.4vw] font-bold f-sourceSerifPro">
+                <span className="text-[1.8vw] font-bold f-sourceSerifPro">
                   {hasEstimate ? (
-                    <EstAmount
-                      amount={amount}
-                      showBeanIcon={tab === "sleigh"}
-                    />
+                    <EstAmount amount={amount} kind={kind} />
                   ) : (
                     `${estRewards(index + 1, 1000)} m`
                   )}

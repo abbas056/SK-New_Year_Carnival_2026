@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import "./App.scss";
 import MainTabs from "./components/main-tab-buttons/mainTabs";
 import GiftHuntTab from "./components/tabs/gift-hunt-tab/giftHuntTab";
@@ -12,6 +12,7 @@ import GuidePopup from "./components/common/guide-popup";
 import DailyCheckinPopup from "./components/common/dailyCheckin-popup";
 import LanguageBar from "./components/common/LanguageBar";
 import ScrollToTop from "./components/common/ScrollToTop";
+import { ApiContext } from "./components/api/services";
 import { overFlowAuto, overFlowHidden } from "./js/helpers";
 import {
   sleighBg,
@@ -40,6 +41,7 @@ const pageBg = (page, sub) => {
 };
 
 function App() {
+  const { disable } = useContext(ApiContext);
   const [tab, setTabState] = useState("sleigh");
   const [shown, setShown] = useState("sleigh");
   const [giftSubTab, setGiftSubTabState] = useState("gift");
@@ -62,7 +64,7 @@ function App() {
   );
 
   const setGiftSubTab = (next) => {
-    if (next === giftRef.current) return;
+    if (disable || next === giftRef.current) return;
     giftRef.current = next;
     setGiftSubTabState(next);
     setSubFade(true);
@@ -76,7 +78,7 @@ function App() {
   };
 
   const setTab = (next) => {
-    if (next === selectedRef.current) return;
+    if (disable || next === selectedRef.current) return;
     selectedRef.current = next;
     setTabState(next);
     setFade(true);
@@ -90,6 +92,7 @@ function App() {
   };
 
   const openGuide = () => {
+    if (disable) return;
     setGuideOpen(true);
     overFlowHidden();
   };
@@ -100,6 +103,7 @@ function App() {
   };
 
   const openCheckIn = () => {
+    if (disable) return;
     setCheckInOpen(true);
     overFlowHidden();
   };
@@ -149,14 +153,16 @@ function App() {
             />
             <button
               type="button"
-              className="absolute top-[42vw] left-[2vw] w-[25vw] h-[12vw]"
+              disabled={disable}
+              className={`absolute top-[42vw] left-[2vw] w-[25vw] h-[12vw] ${disable ? "pointer-events-none" : ""}`}
               onClick={openCheckIn}
             >
               <img className="h-full w-full" src={checkInBtn} alt="Check-In" />
             </button>
             <button
               type="button"
-              className="absolute top-[40vw] right-[2vw] w-[15vw]"
+              disabled={disable}
+              className={`absolute top-[40vw] right-[2vw] w-[15vw] ${disable ? "pointer-events-none" : ""}`}
               onClick={openGuide}
             >
               <img className="h-auto w-full" src={guideBtn} alt="Guide" />
@@ -176,6 +182,14 @@ function App() {
               <Footer />
             </div>
             <ScrollToTop />
+            {disable ? (
+              <div
+                className="fixed inset-0 z-[40]"
+                aria-hidden
+                onClick={(event) => event.stopPropagation()}
+                onTouchStart={(event) => event.stopPropagation()}
+              />
+            ) : null}
           </div>
         </div>
       </GiftSubTabContext.Provider>

@@ -39,7 +39,7 @@ const RewardCard = ({ reward, placement = "" }) => (
     style={{ width: "23vw", aspectRatio: "130 / 130" }}
   >
     <div
-      className="absolute inset-0 flex flex-col items-center justify-center px-[1vw] pb-[2vw] pt-[3vw]"
+      className="absolute inset-0 flex flex-col items-center justify-center px-[0.5vw] pb-[2vw] pt-[2vw]"
       style={{
         backgroundImage: `url("${checkinBottomBoxBase}")`,
         backgroundSize: "100% 100%",
@@ -54,7 +54,7 @@ const RewardCard = ({ reward, placement = "" }) => (
         />
       </div>
       <div
-        className="flex h-[9vw] w-[100%] shrink-0 items-center justify-center px-[3vw] py-[1vw] text-center text-[1.5vw] leading-[1] text-[#f7e1be] f-sourceSerifPro -mb-0.5"
+        className="-mb-0.5 flex h-[9vw] w-[100%] shrink-0 items-center justify-center px-[2vw] py-[1vw] text-center text-[1.4vw] leading-[1] text-[#f7e1be] f-sourceSerifPro"
         style={{
           backgroundImage: `url("${smallRedPillBase}")`,
           backgroundSize: "100% 100%",
@@ -62,11 +62,9 @@ const RewardCard = ({ reward, placement = "" }) => (
       >
         {reward.name || reward.pill}
       </div>
-      {reward.name ? (
-        <div className="flex shrink-0 items-center justify-center px-[1vw] text-center text-[2vw] leading-none text-[#9a1a12] f-tangosansitalic">
-          {reward.pill}
-        </div>
-      ) : null}
+      <div className="flex h-[2vw] shrink-0 items-center justify-center px-[1vw] text-center text-[2vw] leading-none text-[#9a1a12] f-tangosansitalic">
+        {reward.name ? reward.pill : null}
+      </div>
     </div>
   </div>
 );
@@ -218,32 +216,34 @@ const WishesRewards = ({ onClose }) => {
   }, []);
 
   return (
-    <div className="overlay z-50 flex items-start justify-center overflow-y-auto py-[12vw]">
-      <div
-        className="relative flex w-full flex-col items-center px-[8%] pb-[10vw] pt-[15vw]"
-        style={{
-          backgroundImage: `url("${rewardBaseBig}")`,
-          backgroundSize: "100% 100%",
-        }}
-      >
-        <img
-          src={titleReward}
-          alt="Reward"
-          className="absolute -top-[8vw] h-auto w-[68%]"
-        />
-        <CrossButton
-          onClick={onClose}
-          buttonclasses="absolute -top-[4vw] right-[4vw] z-10"
-          imgClasses="w-[10vw] h-auto"
-        />
-        <LevelButtons
-          activeLevel={levelId}
-          onSelect={setLevelId}
-          width={80}
-          className="relative z-10 m-auto flex items-center justify-center px-[4vw] pt-[2vw]"
-        />
-        <RewardSection section={section} />
-        <BeanBagSection table={wishesRewardPopup.beanBags} />
+    <div className="overlay z-50">
+      <div className="overlay-center">
+        <div
+          className="relative flex w-full flex-col items-center px-[8%] pb-[10vw] pt-[15vw]"
+          style={{
+            backgroundImage: `url("${rewardBaseBig}")`,
+            backgroundSize: "100% 100%",
+          }}
+        >
+          <img
+            src={titleReward}
+            alt="Reward"
+            className="absolute -top-[8vw] h-auto w-[68%]"
+          />
+          <CrossButton
+            onClick={onClose}
+            buttonclasses="absolute -top-[4vw] right-[4vw] z-10"
+            imgClasses="w-[10vw] h-auto"
+          />
+          <LevelButtons
+            activeLevel={levelId}
+            onSelect={setLevelId}
+            width={80}
+            className="relative z-10 m-auto flex items-center justify-center px-[4vw] pt-[2vw]"
+          />
+          <RewardSection section={section} />
+          <BeanBagSection table={wishesRewardPopup.beanBags} />
+        </div>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { parseMoveInput } from "../../../js/helpers";
 import {
   wishesCountBase,
   wishQtyBase,
@@ -13,9 +14,13 @@ import {
 import WishesRewards from "./wishesRewards";
 import RecordsPopup from "../../common/recordsPopup";
 
-const GameButtons = ({ input, setInput, disable, playWish }) => {
+const GameButtons = ({ input, setInput, disable, playWish, chances = 0 }) => {
   const [rewardOpen, setRewardOpen] = useState(false);
   const [recordsOpen, setRecordsOpen] = useState(false);
+  const handleInput = (event) => {
+    const next = parseMoveInput(event.target.value, input, chances);
+    setInput(next.input);
+  };
   return (
     <>
       <div
@@ -40,12 +45,35 @@ const GameButtons = ({ input, setInput, disable, playWish }) => {
           <input
             placeholder="Type here"
             name="NumInput"
-            type="number"
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            autoComplete="off"
             value={input}
-            min={0}
-            max={999}
-            onChange={(event) => setInput(event.target.value)}
-            className="h-[4vw] w-[9vw] border-none bg-transparent text-center f-sourceSerifPro text-[4vw] placeholder:text-[2vw] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
+            disabled={disable}
+            readOnly={disable}
+            onChange={handleInput}
+            onKeyDown={(event) => {
+              if (
+                event.ctrlKey ||
+                event.metaKey ||
+                event.altKey ||
+                [
+                  "Backspace",
+                  "Delete",
+                  "Tab",
+                  "Enter",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "Home",
+                  "End",
+                ].includes(event.key)
+              ) {
+                return;
+              }
+              if (!/^\d$/.test(event.key)) event.preventDefault();
+            }}
+            className="h-[4vw] w-[9vw] border-none bg-transparent text-center f-sourceSerifPro text-[4vw] placeholder:text-[2vw] focus:outline-none disabled:pointer-events-none"
           />
           <div
             className="flex items-center justify-center f-tangosansitalic text-[#f6deb7] text-[2.4vw]"
@@ -60,7 +88,12 @@ const GameButtons = ({ input, setInput, disable, playWish }) => {
           </div>
         </div>
         <div className="flex flex-col items-center justify-center f-tangosansitalic font-bold">
-          <button type="button" onClick={playWish} disabled={disable}>
+          <button
+            type="button"
+            onClick={playWish}
+            disabled={disable}
+            className={disable ? "pointer-events-none" : ""}
+          >
             <img
               src={makeAWishBtn}
               className={`w-[80%] h-auto ${disable ? "grayscale" : ""}`}

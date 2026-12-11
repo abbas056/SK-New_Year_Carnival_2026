@@ -142,15 +142,15 @@ const HuntGame = ({
               backgroundImage: `url(${checkinBottomBoxBase})`,
               backgroundSize: "100% 100%",
             }}
-            className="flex h-[20vw] w-[30%] flex-col items-center justify-center px-1 pt-1 text-[1.5vw] leading-[1] text-[#b7100d] f-tangosansitalic gap-1"
+            className="flex h-[20vw] w-[31%] flex-col items-center justify-center px-1.5 pt-1 text-[1.4vw] leading-[1] text-[#b7100d] f-tangosansitalic gap-1"
           >
             <img
               src={rewardSrc(reward.desc)}
               alt=""
-              className="inline h-auto w-[10vw]"
+              className="inline h-auto w-[9vw]"
               onError={rewardImageError}
             />
-            <span className="flex w-full items-center justify-center px-1 text-center">
+            <span className="flex w-full items-center justify-center px-0.5 text-center">
               {formatRewardLabel(reward)}
             </span>
           </div>
@@ -262,13 +262,11 @@ const HuntGame = ({
     setFlipping({});
     setExploredOverride(asTiles(data?.mapInfo?.exploredTiles));
     if (data?.remainFood != null) setFoodLeft(Number(data.remainFood));
-    setDisable(false);
   };
 
   const fail = (response) => {
     playingRef.current = false;
     setFlipping({});
-    setDisable(false);
     const code = response?.errorCode;
     const msg = response?.msg;
     if (code === 1033008 || msg === "FOOD_NOT_ENOUGH") {
@@ -388,7 +386,6 @@ const HuntGame = ({
           () => {
             playingRef.current = false;
             setFlipping({});
-            setDisable(false);
             showPopup(
               { popupHead: titleoops },
               error?.message || "Something went wrong. Please try again.",
@@ -431,11 +428,13 @@ const HuntGame = ({
         >
           {TILES.map((id) => {
             const open = exploredSet.has(id);
-            const locked = open || busy || disable || food < 1;
+            const noFood = food < 1;
+            const locked = open || busy || disable || noFood;
             return (
               <button
                 type="button"
                 key={id}
+                disabled={locked}
                 onClick={() => {
                   if (!locked) play(id);
                 }}
@@ -460,6 +459,7 @@ const HuntGame = ({
                             : grandHuntTile
                       }
                       alt=""
+                      className={!open && noFood ? "grayscale" : ""}
                       style={{ width: "100%", height: "100%" }}
                     />
                     {open && (
@@ -487,15 +487,17 @@ const HuntGame = ({
         <GeneralEventPopups type={eventPopup} closePopup={closeEventPopup} />
       )}
       {alert && popup && (
-        <div className="overlay flex items-center justify-center">
-          <GamePopup
-            className="w-[100%]"
-            popupHead={popup.popupHead}
-            headText={popup.headText}
-            popupBody={popup.popupBody}
-            popupBodyClassName="text-white text-[3vw] f-tangosans"
-            closePopup={closePopup}
-          />
+        <div className="overlay z-50">
+          <div className="overlay-center">
+            <GamePopup
+              className="w-[100%]"
+              popupHead={popup.popupHead}
+              headText={popup.headText}
+              popupBody={popup.popupBody}
+              popupBodyClassName="text-white text-[3vw] f-tangosans"
+              closePopup={closePopup}
+            />
+          </div>
         </div>
       )}
     </div>

@@ -29,37 +29,39 @@ const GeneralEventPopups = ({ type, closePopup }) => {
   if (!popup) return null;
 
   return (
-    <div className="overlay z-50 flex items-center justify-center">
-      <div
-        className="relative flex w-full items-center justify-center"
-        style={{
-          backgroundImage: `url(${gamePopupBg})`,
-          backgroundSize: "100% 100%",
-          height: "auto",
-          paddingTop: "18vw",
-          paddingBottom: "18vw",
-        }}
-      >
+    <div className="overlay z-50">
+      <div className="overlay-center">
         <div
-          className="absolute -top-[10vw] left-1/2 z-[1] flex w-[78%] -translate-x-1/2 items-center justify-center px-[16%] pb-[3vw] pt-[10vw] text-center"
+          className="relative flex w-full items-center justify-center"
           style={{
-            backgroundImage: `url(${gamePopupTitleBig})`,
+            backgroundImage: `url(${gamePopupBg})`,
             backgroundSize: "100% 100%",
-            aspectRatio: "407 / 171",
+            height: "auto",
+            paddingTop: "18vw",
+            paddingBottom: "18vw",
           }}
         >
-          <span className="f-sourceSerifPro text-[3.4vw] font-bold leading-[1.05] text-[#fae6c2]">
-            {popup.title}
-          </span>
+          <div
+            className="absolute -top-[10vw] left-1/2 z-[1] flex w-[78%] -translate-x-1/2 items-center justify-center px-[16%] pb-[3vw] pt-[10vw] text-center"
+            style={{
+              backgroundImage: `url(${gamePopupTitleBig})`,
+              backgroundSize: "100% 100%",
+              aspectRatio: "407 / 171",
+            }}
+          >
+            <span className="f-sourceSerifPro text-[3.4vw] font-bold leading-[1.05] text-[#fae6c2]">
+              {popup.title}
+            </span>
+          </div>
+          <div className="flex h-[60vw] w-[65%] items-center justify-center text-center text-[3.2vw] leading-snug text-white f-tangosans">
+            {popup.message}
+          </div>
+          <CrossButton
+            onClick={closePopup}
+            buttonclasses="absolute -top-[5vw] right-[3vw] z-10"
+            imgClasses="w-[10vw] h-auto"
+          />
         </div>
-        <div className="flex h-[60vw] w-[65%] items-center justify-center text-center text-[3.2vw] leading-snug text-white f-tangosans">
-          {popup.message}
-        </div>
-        <CrossButton
-          onClick={closePopup}
-          buttonclasses="absolute -top-[5vw] right-[3vw] z-10"
-          imgClasses="w-[10vw] h-auto"
-        />
       </div>
     </div>
   );

@@ -493,7 +493,7 @@ export function goTo(isLive, userId, roomId) {
     window.location.href = "http://www.kktv1.com/m/?roomid=" + userId + "";
   }
 }
-export const noRewardImage = baserUrl + "streamkar/rewards/noRew.png";
+export const noRewardImage = baserUrl + "streamkar/rewards/galaComingSoon.png";
 
 export const rewardImageError = (event) => {
   event.currentTarget.onerror = null;
@@ -504,8 +504,8 @@ export const formatRewardLabel = (reward) => {
   const desc = String(reward?.desc || "Reward").trim();
   const count = Number(reward?.count || 0);
   const formatted = count.toLocaleString("en-US");
-  if (/^(beans|gems)$/i.test(desc)) {
-    return `x${formatted} ${desc}`;
+  if (/^(beans|gems|jalebi|christmas cookies?)$/i.test(desc)) {
+    return `${formatted} ${desc}`;
   }
   return `${desc} x${formatted} ${count === 1 ? "day" : "days"}`;
 };
@@ -573,7 +573,7 @@ const REWARD_IMAGE_BY_KEY = {
   "doyen room skin": "doyenRoomskin.png",
   "exquisite frame": "exquisiteFrame.png",
   "solar flare entrance": "solar.png",
-  "sk royal kingdom entrance": "royalKingdom.png",
+  "royal kingdom entrance": "royalKingdom.png",
   "boss room skin": "bossRoomSkin.png",
   "royalty frame": "royaltiProfileFrame.png",
   "marshallow room skin": "MarshmallowRoomSkin.png",

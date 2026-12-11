@@ -1,17 +1,12 @@
-import { beanIcon } from "../../../utils/images";
+import { beanIcon, gemsIcon } from "../../../utils/images";
 
-const EstAmount = ({ amount, showBeanIcon = false, showbgColor }) => {
+const EstAmount = ({ amount, kind = "beans" }) => {
   if (amount == null) return <span>—</span>;
+  const icon = kind === "gems" ? gemsIcon : beanIcon;
   return (
-    <span className="inline-flex items-center gap-[0.3vw] whitespace-nowrap">
+    <span className="inline-flex items-center gap-[0.2vw] whitespace-nowrap">
       <span>{Number(amount).toLocaleString("en-US")}</span>
-      {showBeanIcon && (
-        <img
-          src={beanIcon}
-          alt=""
-          className={`h-auto w-[3.4vw] object-contain ${showbgColor ? "bg-[#ba6f36] rounded-full" : ""}`}
-        />
-      )}
+      <img src={icon} alt="" className="h-auto w-[3vw] object-contain" />
     </span>
   );
 };

@@ -157,8 +157,8 @@
         },
         {
           "id": "lv3-royal-kingdom",
-          "image": "SK Royal Kingdom entrance",
-          "name": "SK Royal Kingdom entrance",
+          "image": "Royal Kingdom entrance",
+          "name": "Royal Kingdom entrance",
           "pill": "1 day",
           "probability": "15%",
           "rewardId": 1636

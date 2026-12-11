@@ -35,8 +35,8 @@ const RewardImg = ({ name, className }) => (
   />
 );
 
-const RewardCard = ({ reward }) => (
-  <div className="relative" style={{ width: "30vw" }}>
+const RewardCard = ({ reward, className = "" }) => (
+  <div className={`relative ${className}`} style={{ width: "30vw" }}>
     <div
       className="flex flex-col items-center justify-end px-[1.2vw] pb-[3vw] pt-[1.6vw]"
       style={{
@@ -53,7 +53,7 @@ const RewardCard = ({ reward }) => (
         />
       </div>
       <div
-        className="flex h-[10vw] w-[100%] shrink-0 items-center justify-center px-[3vw] text-center text-[2vw] leading-[1.05] text-[#f7e1be] f-sourceSerifPro"
+        className="flex h-[10vw] w-[100%] shrink-0 items-center justify-center px-[2vw] text-center text-[2vw] leading-[1.05] text-[#f7e1be] f-sourceSerifPro"
         style={{
           backgroundImage: `url("${smallRedPillBase}")`,
           backgroundSize: "100% 100%",
@@ -123,9 +123,19 @@ const RewardSection = ({ section, first }) => (
       </div>
     </div>
     <div className="mt-[2vw] grid w-[60vw] grid-cols-2 justify-items-center gap-x-[1vw]">
-      {section.rewards.map((reward) => (
-        <RewardCard key={reward.id} reward={reward} />
-      ))}
+      {(section.id === "hidden"
+        ? section.rewards.filter((reward) => reward.image === "Beans")
+        : section.rewards
+      ).map((reward, index, list) => {
+        const aloneOnRow = list.length % 2 === 1 && index === list.length - 1;
+        return (
+          <RewardCard
+            key={reward.id}
+            reward={reward}
+            className={aloneOnRow ? "col-span-2 justify-self-center" : ""}
+          />
+        );
+      })}
     </div>
   </div>
 );
@@ -139,31 +149,33 @@ const GiftHuntRewards = ({ pool = "gift", onClose }) => {
   }, []);
 
   return (
-    <div className="overlay z-50 flex items-start justify-center overflow-y-auto py-[12vw]">
-      <div
-        className="relative flex w-full flex-col items-center px-[6%] pb-[8vw] pt-[16vw]"
-        style={{
-          backgroundImage: `url("${rewardBaseBig}")`,
-          backgroundSize: "100% 100%",
-        }}
-      >
-        <img
-          src={titleReward}
-          alt="Reward"
-          className="absolute -top-[8vw] h-auto w-[68%]"
-        />
-        <CrossButton
-          onClick={onClose}
-          buttonclasses="absolute -top-[4vw] right-[4vw] z-10"
-          imgClasses="w-[10vw] h-auto"
-        />
-        {rewards.sections.map((section, index) => (
-          <RewardSection
-            key={section.id}
-            section={section}
-            first={index === 0}
+    <div className="overlay z-50">
+      <div className="overlay-center">
+        <div
+          className="relative flex w-full flex-col items-center px-[6%] pb-[8vw] pt-[16vw]"
+          style={{
+            backgroundImage: `url("${rewardBaseBig}")`,
+            backgroundSize: "100% 100%",
+          }}
+        >
+          <img
+            src={titleReward}
+            alt="Reward"
+            className="absolute -top-[8vw] h-auto w-[68%]"
           />
-        ))}
+          <CrossButton
+            onClick={onClose}
+            buttonclasses="absolute -top-[4vw] right-[4vw] z-10"
+            imgClasses="w-[10vw] h-auto"
+          />
+          {rewards.sections.map((section, index) => (
+            <RewardSection
+              key={section.id}
+              section={section}
+              first={index === 0}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

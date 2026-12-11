@@ -83,7 +83,7 @@ const DistanceDecoration = () => {
               </div>
               <button
                 type="button"
-                className="flex h-[5vw] w-[80%] items-center justify-center pl-1 pr-2 text-[1.6vw] text-[#eee1b9] f-tangosansitalic"
+                className="flex h-[5vw] w-[90%] items-center justify-center pr-2 text-[1.6vw] text-[#eee1b9] f-tangosansitalic"
                 style={{
                   backgroundImage: `url("${equippedButton}")`,
                   backgroundSize: "100% 100%",

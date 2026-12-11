@@ -10,7 +10,7 @@ import {
 import { ApiContext } from "../../api/services";
 
 const GiftHuntStripe = ({ giftSubTab }) => {
-  const { userInfo } = useContext(ApiContext) || {};
+  const { userInfo, disable } = useContext(ApiContext) || {};
   const { setTab } = useTab();
   const giftHuntDetails = (icon, text, value) => {
     return (
@@ -40,12 +40,13 @@ const GiftHuntStripe = ({ giftSubTab }) => {
 
       <button
         type="button"
+        disabled={disable}
         onClick={() =>
           setTab(
             giftSubTab === "grand" || giftSubTab === "gift" ? "sleigh" : "gift",
           )
         }
-        className="flex items-center justify-center cursor-pointer f-sourceSerifPro pr-2 px-2 text-[#a80e0f] text-[3.2vw] ml-3"
+        className={`flex items-center justify-center f-sourceSerifPro pr-2 px-2 text-[#a80e0f] text-[3.2vw] ml-3 ${disable ? "pointer-events-none" : "cursor-pointer"}`}
         style={{
           backgroundImage: `url("${giftHuntChip}")`,
           width: "23vw",

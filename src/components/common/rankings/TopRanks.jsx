@@ -7,6 +7,7 @@ import {
   thirdFrame,
   thirdDetail,
   unknownimg,
+  distanceIcon,
 } from "../../../utils/images";
 import { dailyRankBeans, goTo, userLevelUrl } from "../../../js/helpers";
 import { ApiContext } from "../../api/services";
@@ -70,7 +71,14 @@ const TopRanks = ({
             alt=""
           />
 
-          <span className="">{myScore} m</span>
+          <span className="inline-flex items-center justify-center gap-[0.3vw]">
+            {Number(myScore || 0).toLocaleString("en-US")} m
+            <img
+              src={distanceIcon}
+              alt=""
+              className="h-auto w-[3.4vw] object-contain"
+            />
+          </span>
           <div className="flex flex-col items-center justify-center leading-[1]">
             <span className="f-tangosansitalic font-normal text-[1.8vw]">
               {estLabel}:{" "}
@@ -78,8 +86,7 @@ const TopRanks = ({
             <span className="text-[2.4vw]">
               <EstAmount
                 amount={dailyRankBeans(ranksData.index, dailyBeansPot)}
-                showBeanIcon
-                showbgColor
+                kind="beans"
               />
             </span>
           </div>

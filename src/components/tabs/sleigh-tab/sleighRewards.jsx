@@ -152,27 +152,29 @@ const SleighRewards = ({ onClose }) => {
   }, []);
 
   return (
-    <div className="overlay z-50 flex items-start justify-center overflow-y-auto py-[12vw]">
-      <div
-        className="relative flex w-full flex-col items-center px-[8%] pb-[18vw] pt-[18vw]"
-        style={{
-          backgroundImage: `url("${rewardBaseBig}")`,
-          backgroundSize: "100% 100%",
-        }}
-      >
-        <img
-          src={titleReward}
-          alt="Reward"
-          className="absolute -top-[8vw] h-auto w-[68%]"
-        />
-        <CrossButton
-          onClick={onClose}
-          buttonclasses="absolute -top-[4vw] right-[4vw] z-10"
-          imgClasses="w-[10vw] h-auto"
-        />
-        {sleighRewardPopup.sections.map((section) => (
-          <RewardSection key={section.id} section={section} />
-        ))}
+    <div className="overlay z-50">
+      <div className="overlay-center">
+        <div
+          className="relative flex w-full flex-col items-center px-[8%] pb-[18vw] pt-[18vw]"
+          style={{
+            backgroundImage: `url("${rewardBaseBig}")`,
+            backgroundSize: "100% 100%",
+          }}
+        >
+          <img
+            src={titleReward}
+            alt="Reward"
+            className="absolute -top-[8vw] h-auto w-[68%]"
+          />
+          <CrossButton
+            onClick={onClose}
+            buttonclasses="absolute -top-[4vw] right-[4vw] z-10"
+            imgClasses="w-[10vw] h-auto"
+          />
+          {sleighRewardPopup.sections.map((section) => (
+            <RewardSection key={section.id} section={section} />
+          ))}
+        </div>
       </div>
     </div>
   );

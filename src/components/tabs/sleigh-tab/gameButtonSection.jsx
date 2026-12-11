@@ -54,12 +54,35 @@ const GameButtonSection = ({
           <input
             placeholder="Type here"
             name="NumInput"
-            type="number"
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            autoComplete="off"
             value={input}
-            min={0}
-            max={999}
+            disabled={disable}
+            readOnly={disable}
             onChange={handleInput}
-            className="h-[5vw] w-[11vw] border-none bg-transparent text-center f-sourceSerifPro text-[4vw] placeholder:text-[2vw] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
+            onKeyDown={(event) => {
+              if (
+                event.ctrlKey ||
+                event.metaKey ||
+                event.altKey ||
+                [
+                  "Backspace",
+                  "Delete",
+                  "Tab",
+                  "Enter",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "Home",
+                  "End",
+                ].includes(event.key)
+              ) {
+                return;
+              }
+              if (!/^\d$/.test(event.key)) event.preventDefault();
+            }}
+            className="h-[5vw] w-[11vw] border-none bg-transparent text-center f-sourceSerifPro text-[4vw] placeholder:text-[2vw] focus:outline-none disabled:pointer-events-none"
           />
           <div
             className="flex items-center justify-center f-tangosansitalic text-[#f6deb7]"
@@ -73,16 +96,23 @@ const GameButtonSection = ({
             1-999
           </div>
         </div>
-        <div className="flex flex-col items-center justify-center m-auto f-tangosansitalic font-bold">
-          <button type="button" onClick={playSleighGame} disabled={!canPlay}>
-            <img
-              src={goButton}
-              className={`w-[95%] h-auto ${canPlay ? "" : "grayscale"}`}
-              alt="Go Button"
-            />
+        <div className="flex flex-col items-center justify-center m-auto f-sourceSerifPro font-bold text-[#fdeac6] text-[4vw]">
+          <button
+            style={{
+              backgroundImage: `url("${goButton}")`,
+              width: "35vw",
+              height: "12vw",
+              backgroundSize: "100% 100%",
+            }}
+            type="button"
+            onClick={playSleighGame}
+            disabled={!canPlay}
+            className={canPlay ? "" : "pointer-events-none grayscale"}
+          >
+            GO. {input} Coin{input > 1 ? "s" : ""}
           </button>
           <div
-            className="flex items-center justify-center text-[2.2vw] pt-1 -mt-1 font-semibold"
+            className="flex items-center justify-center text-[2.2vw] pt-1 -mt-1 font-semibold text-[#b70e0d] f-tangosansitalic"
             style={{
               backgroundImage: `url("${coinPerMoveBase}")`,
               width: "35vw",

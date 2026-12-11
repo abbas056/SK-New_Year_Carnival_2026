@@ -640,7 +640,7 @@ export const guideContent = {
         },
         {
           type: "p",
-          text: "Har move ke saath aapka total distance increase hoti rahega.",
+          text: "Har move ke saath aapka total distance increase hota rahega.",
         },
         { type: "h", text: "Sleigh Upgrades" },
         {
@@ -1140,27 +1140,33 @@ export function rewGet(rewDesc) {
   } else if (rewDesc.includes("Maestro") || rewDesc.includes("maestro ")) {
     rewImg = baserUrl + "/streamkar/rewards/maestro.png";
   } else {
-    rewImg = baserUrl + "/streamkar/rewards/noRew.png";
+    rewImg = baserUrl + "/streamkar/rewards/galaComingSoon.png";
   }
   return rewImg;
 }
-export const gifts = [
+export const EventGifts = [
   {
     id: 1,
-    name: "Miss You!",
-    price: "1000",
-    img: `${baserUrl}streamkar/gifts/40001498.png`,
+    name: "Jolly Hauler",
+    price: "5,000",
+    img: `${baserUrl}streamkar/gifts/40011808.png`,
   },
   {
     id: 2,
-    name: "Friends Forever",
-    price: "20000",
-    img: `${baserUrl}streamkar/gifts/40001406.png`,
+    name: "Secret Santa",
+    price: "25,000",
+    img: `${baserUrl}streamkar/gifts/40001469.png`,
   },
   {
     id: 3,
-    name: "Celebrations",
-    price: "50000",
-    img: `${baserUrl}streamkar/gifts/40001508.png`,
+    name: "Snow Bash",
+    price: "50,000",
+    img: `${baserUrl}streamkar/gifts/40011793.png`,
+  },
+  {
+    id: 4,
+    name: "Christmas Feast",
+    price: "100,000",
+    img: `${baserUrl}streamkar/gifts/.png`,
   },
 ];

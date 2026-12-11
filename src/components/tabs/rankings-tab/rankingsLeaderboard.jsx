@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react";
 import {
   rankLeaderboardBase,
   userLeaderboardTitle,
+  titleTalentRankLeaderboard,
   rankTopTextBase,
   infoTextBase,
   seeMoreButton,
@@ -32,8 +33,14 @@ const RankingsLeaderboard = ({
   return (
     <div className="flex flex-col items-center justify-center">
       <img
-        src={userLeaderboardTitle}
-        alt="user leaderboard title"
+        src={
+          isUserRankingTab ? userLeaderboardTitle : titleTalentRankLeaderboard
+        }
+        alt={
+          isUserRankingTab
+            ? "user leaderboard title"
+            : "talent leaderboard title"
+        }
         className="w-[90%] h-[35vw] m-auto  relative z-10"
       />
       <div
@@ -55,7 +62,7 @@ const RankingsLeaderboard = ({
           }}
         >
           <span>#</span>
-          <span>User</span>
+          <span>{isUserRankingTab ? "User" : "Talent"}</span>
           <span>{isTalent ? "Gems" : "Beans"}</span>
           <span>Est. reward </span>
         </div>
